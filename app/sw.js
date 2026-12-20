@@ -1,5 +1,5 @@
 // Founder AI: guarda a casca do app para abrir rápido e sem internet. Os dados nunca passam por aqui.
-const VERSAO = "fai-app-1";
+const VERSAO = "fai-app-3";
 const CASCA = ["./", "index.html", "manifest.webmanifest", "fontes/geist.woff2", "fontes/geist-mono.woff2",
   "icones/icone.svg", "icones/icone-180.png", "icones/icone-192.png", "icones/icone-512.png"];
 self.addEventListener("install", (ev) => { ev.waitUntil(caches.open(VERSAO).then((c) => c.addAll(CASCA)).then(() => self.skipWaiting())); });
