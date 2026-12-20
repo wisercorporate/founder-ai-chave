@@ -138,7 +138,12 @@ nav.abas .nome{display:none}
 .fase:last-child{padding-bottom:0}
 .fase .cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .fase .cab b{font-size:15px}
-.passo{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;color:var(--ink2)}
+.passo{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:7px 0;font-size:14px;color:var(--ink2);text-align:left}
+button.acao{width:100%;text-align:left;color:inherit}button.acao:active,button.passo:active{opacity:.7}
+.pedido{margin:0 0 14px;padding:14px 16px;border:1px dashed var(--line2);border-radius:14px;font-size:16px;font-weight:600;line-height:1.4}
+.ped-nota{margin:0 0 14px;color:var(--ink2);font-size:14px;line-height:1.45}.ped-ok{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--mint);font-size:13px;font-weight:600;min-height:18px}
+#d-ped .prox{margin-bottom:10px}#d-ped .linha2{margin-bottom:10px}#d-ped>.linha2{margin-bottom:0}
+#d-pasta input{width:100%;min-height:48px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--line2);border-radius:14px;background:transparent;color:var(--ink);font:inherit}
 .passo .b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);flex:none;color:transparent}
 .passo .b svg{width:13px;height:13px;stroke-width:2.6}
 .passo.feito{color:var(--ink)}
@@ -256,7 +261,7 @@ dialog ol li::marker{color:var(--mint);font-weight:600}
   </header>
 
   <main id="conteudo">
-    <p class="so-mostra" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg><span>Este painel só mostra. <b>Para fazer, fale com o Claude no seu computador.</b></span></p>
+    <p class="so-mostra" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg><span>O trabalho acontece no Claude, no seu computador. <b>Toque em um botão e o pedido já sai pronto.</b></span></p>
     <section class="tela" id="t-hoje" aria-label="Hoje"></section>
     <section class="tela" id="t-jornada" aria-label="Jornada"></section>
     <section class="tela" id="t-numeros" aria-label="Números"></section>
@@ -273,13 +278,15 @@ dialog ol li::marker{color:var(--mint);font-weight:600}
 </div>
 
 <dialog id="d-neg" aria-labelledby="d-neg-t"><h2 id="d-neg-t">Seus negócios</h2><div id="d-neg-l"></div><button class="linha2" type="button" data-fecha style="margin-top:14px">Fechar</button></dialog>
+<dialog id="d-ped" aria-labelledby="d-ped-t"><h2 id="d-ped-t"></h2><p class="ped-nota" id="d-ped-n"></p><p class="pedido" id="d-ped-f"></p><p class="ped-ok" id="d-ped-ok" role="status"></p><div id="d-ped-b"></div><button class="linha2" type="button" data-fecha>Fechar</button></dialog>
+<dialog id="d-pasta" aria-labelledby="d-pasta-t"><h2 id="d-pasta-t">Pasta do Founder AI</h2><p class="ped-nota">Cole o caminho completo da pasta Founder-AI neste computador. Com ele, o botão já abre o Claude dentro da pasta certa. Fica guardado só neste aparelho.</p><input id="pasta-in" type="text" autocomplete="off" spellcheck="false" placeholder="/Users/voce/Documents/Founder-AI" aria-label="Caminho da pasta"><button class="prox" type="button" id="b-pasta-ok" style="margin-bottom:10px">Guardar</button><button class="linha2" type="button" data-fecha>Fechar</button></dialog>
 <dialog id="d-inst" aria-labelledby="d-inst-t"><h2 id="d-inst-t">Instalar o app</h2><div id="d-inst-c"></div><button class="linha2" type="button" data-fecha>Entendi</button></dialog>
 
 <script>
 (function(){
 "use strict";
 var SERVIDOR="https://bqmclkskfylqtviecfdn.supabase.co/functions/v1/painel";
-var LS={sessao:"fai-app-sessao",dados:"fai-app-dados",neg:"fai-app-negocio",aba:"fai-app-aba",tema:"fai-tema"};
+var LS={sessao:"fai-app-sessao",dados:"fai-app-dados",neg:"fai-app-negocio",aba:"fai-app-aba",tema:"fai-tema",pasta:"fai-app-pasta"};
 var ICO={
  hoje:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
  jornada:'<circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7.2 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6.8"/>',
@@ -358,13 +365,13 @@ function telaHoje(n){
     '<div class="quem">'+ico("pessoa")+'com '+e(p.quem)+(r.venda?' '+selo("1ª venda","v"):'')+'</div></div>'+
     anel(r.feitos,r.total,92,8,pct+'%<small>'+r.feitos+' de '+r.total+'</small>')+'</div>';
   h+='<section class="card luz">'+rot("bandeira","Próximo passo")+
-    '<div class="prox" role="note">'+e(p.verbo)+ico("seta")+'</div>'+
-    '<div class="diga">'+ico("conversa")+'<span>Abra o Founder AI no Claude, no computador, e diga <b>“'+e(String(p.verbo||"").toLowerCase())+'”</b>. O trabalho acontece lá. Aqui você acompanha.</span></div>'+
+    '<button class="prox" type="button" data-pedido="'+e(String(p.verbo||"").toLowerCase())+'" data-titulo="'+e(p.titulo)+'">'+e(p.verbo)+ico("seta")+'</button>'+
+    '<div class="diga">'+ico("conversa")+'<span>O botão leva o pedido <b>“'+e(String(p.verbo||"").toLowerCase())+'”</b> pronto para o Claude, no computador. O trabalho acontece lá. Aqui você acompanha.</span></div>'+
     '<div class="arq">'+ico("arquivo")+'<span class="p">'+e(p.arquivo)+'</span>'+selo(est[0],est[1])+'</div></section>';
   var ac=r.acoes||[];
   h+='<section class="card">'+rot("raio",ac.length?("Hoje · "+ac.length+(ac.length===1?" ação espera":" ações esperam")+" seu toque"):"Ações do dia");
-  if(ac.length){ac.forEach(function(a,k){h+='<div class="acao"><span class="k">'+(k+1)+'</span><div>'+e(a.titulo)+'<small>'+e(a.etapa)+'</small></div>'+selo("espera","l")+'</div>'});
-    h+='<div class="diga">'+ico("conversa")+'<span>Para aprovar, abra o Claude e diga <b>“quais são as ações do dia”</b>. Nada vai ao ar sem o seu toque.</span></div>'}
+  if(ac.length){ac.forEach(function(a,k){h+='<button class="acao" type="button" data-pedido="quais são as ações do dia" data-titulo="'+e(a.titulo)+'"><span class="k">'+(k+1)+'</span><div>'+e(a.titulo)+'<small>'+e(a.etapa)+'</small></div>'+selo("espera","l")+'</button>'});
+    h+='<div class="diga">'+ico("conversa")+'<span>Toque em uma ação para levar o pedido ao Claude. Você aprova lá. Nada vai ao ar sem o seu toque.</span></div>'}
   else h+='<p class="vazio">'+(r.completa||Number(p.n)>=13?"Nenhuma ação esperando por você agora.":"As 3 ações do dia começam quando a campanha estiver no ar.")+'</p>';
   h+='</section>';
   var nm=r.numeros;
@@ -382,8 +389,9 @@ function telaJornada(n){
     var ok=f.passos.filter(function(x){return x.estado==="feito"}).length;
     h+='<div class="fase"><div class="cab"><b>'+e(f.nome)+'</b><span class="mono">'+ok+'/'+f.passos.length+'</span></div>';
     f.passos.forEach(function(x){var c=x.estado==="feito"?"feito":x.estado==="em andamento"?"andamento":x.estado==="pulado"?"pulado":"";
-      h+='<div class="passo '+c+(x.atual?" atual":"")+'"'+(x.atual?' aria-current="step"':'')+'><span class="b">'+ico("ok")+'</span><span class="num">'+e(x.n)+'</span><span class="nm">'+e(x.nome)+'</span>'+
-        (x.atual?selo("você está aqui","v"):x.estado==="em andamento"?selo("fazendo","l"):"")+'</div>'});
+      var fr=x.atual&&r.passo&&r.passo.verbo?String(r.passo.verbo).toLowerCase():"quero trabalhar no passo "+x.n+", "+String(x.nome||"").toLowerCase();
+      h+='<button type="button" data-pedido="'+e(fr)+'" data-titulo="Passo '+e(x.n)+' · '+e(x.nome)+'" class="passo '+c+(x.atual?" atual":"")+'"'+(x.atual?' aria-current="step"':'')+'><span class="b">'+ico("ok")+'</span><span class="num">'+e(x.n)+'</span><span class="nm">'+e(x.nome)+'</span>'+
+        (x.atual?selo("você está aqui","v"):x.estado==="em andamento"?selo("fazendo","l"):"")+'</button>'});
     h+='</div>'});
   h+='</section><div style="display:grid;gap:14px;min-width:0">';
   var f=r.figura||{};
@@ -439,6 +447,7 @@ function telaConta(n){
   var h='<section class="card">'+rot("conta","Sua conta")+
     '<div class="opcao">'+ico("chave")+'<span class="tx">'+e(d.nome||"Founder")+'<small>'+e((s.chave||"").slice(0,9))+'·····-····· · '+e(s.email||"")+'</small></span></div>'+
     '<button class="opcao" type="button" id="b-inst">'+ico("celular")+'<span class="tx">Instalar o app<small>Fica na tela inicial, como um aplicativo</small></span>'+ico("seta","fim")+'</button>'+
+    (noCelular()?'':'<button class="opcao" type="button" id="b-pasta">'+ico("arquivo")+'<span class="tx">Pasta do Founder AI<small>'+e(lerPasta()||"Opcional: o botão abre o Claude já na pasta")+'</small></span>'+ico("seta","fim")+'</button>')+
     '<button class="opcao" type="button" id="b-tema">'+ico(claro?"lua":"sol")+'<span class="tx">Tema '+(claro?"escuro":"claro")+'<small>Hoje: '+(claro?"claro":"escuro")+'</small></span></button>'+
     '<button class="opcao" type="button" id="b-sair">'+ico("sair")+'<span class="tx">Sair<small>Tira a chave deste aparelho</small></span></button></section>';
   h+='<section class="card">'+rot("raio","Acelerar","opcional");
@@ -450,6 +459,34 @@ function telaConta(n){
   h+='<section class="card larga">'+rot("arquivo","Como funciona")+'<p class="vazio">O trabalho acontece no Founder AI, dentro do Claude, no seu computador. Toda vez que a tela de lá é atualizada, um resumo vem para cá: o passo, as ações do dia e os números. Os arquivos do seu negócio não saem do seu computador.</p>'+
     '<p class="vazio" style="margin-top:10px">Versão do Founder AI: '+e(r.versao||"–")+'. Para desligar este painel, peça no Claude: “desliga o painel web”.</p></section>';
   return h
+}
+
+/* ---------- pedido pronto para o Claude ---------- */
+function noCelular(){var u=navigator.userAgent||"";return /Android|iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
+function lerPasta(){try{return localStorage.getItem(LS.pasta)||""}catch(_){return ""}}
+function linkClaude(frase){var p=lerPasta();return "claude://code/new?q="+encodeURIComponent(frase)+(p?"&folder="+encodeURIComponent(p):"")}
+function copiar(txt){
+  function velho(){try{var a=document.createElement("textarea");a.value=txt;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var ok=document.execCommand("copy");a.remove();return ok}catch(_){return false}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(txt).then(function(){return true},function(){return velho()});
+  return Promise.resolve(velho())
+}
+function avisoCopia(ok){$("#d-ped-ok").innerHTML=ok?ico("ok")+"Pedido copiado":"Não deu para copiar sozinho. Segure o dedo sobre o pedido e copie."}
+function abrirPedido(frase,titulo){
+  if(!frase)return;
+  var cel=noCelular(),d=$("#d-ped");
+  $("#d-ped-t").textContent=titulo||"Próximo passo";
+  $("#d-ped-f").textContent="“"+frase+"”";
+  $("#d-ped-ok").textContent="";
+  d.dataset.frase=frase;
+  if(cel){
+    $("#d-ped-n").textContent="O trabalho acontece no Claude, no computador, com a pasta do Founder AI aberta. Lá, cole este pedido e envie.";
+    $("#d-ped-b").innerHTML='<button class="prox" type="button" id="b-ped-copia">Copiar de novo</button>'+(navigator.share?'<button class="linha2" type="button" id="b-ped-envia">Enviar para o meu computador</button>':'');
+  }else{
+    $("#d-ped-n").textContent=lerPasta()?"O Claude abre na aba Code, na pasta do Founder AI, com este pedido já escrito. Confirme a pasta e envie.":"O Claude abre na aba Code com este pedido já escrito. Escolha a pasta Founder-AI e envie.";
+    $("#d-ped-b").innerHTML='<a class="prox" id="b-ped-abre" href="'+e(linkClaude(frase))+'">Abrir no Claude'+ico("seta")+'</a><button class="linha2" type="button" id="b-ped-copia">Copiar o pedido</button>';
+  }
+  if(!d.open)d.showModal();
+  copiar(frase).then(avisoCopia)
 }
 
 function telaVazia(){
@@ -498,11 +535,16 @@ $("#troca").addEventListener("click",function(){
   $("#d-neg-l").innerHTML=l.map(function(x){var r=x.resumo||{},p=r.passo||{};return '<button class="neg-item" type="button" data-neg="'+e(x.negocio)+'"><span class="tx">'+e(x.negocio.replace(/-/g," "))+'<small>Passo '+e(p.n)+' · '+e(p.titulo)+' · '+e(ha(x.atualizado_em))+'</small></span>'+(at&&at.negocio===x.negocio?selo("aberto","v"):"")+'</button>'}).join("");
   $("#d-neg").showModal()});
 document.addEventListener("click",function(ev){
-  var t=ev.target.closest("[data-fecha],[data-neg],[data-per],[data-ir],#b-tema,#b-sair,#b-inst,#b-de-novo");if(!t)return;
+  var t=ev.target.closest("[data-fecha],[data-neg],[data-per],[data-ir],[data-pedido],#b-tema,#b-sair,#b-inst,#b-de-novo,#b-ped-copia,#b-ped-envia,#b-pasta,#b-pasta-ok");if(!t)return;
   if(t.hasAttribute("data-fecha"))t.closest("dialog").close();
   else if(t.dataset.neg){estado.neg=t.dataset.neg;gravar(LS.neg,estado.neg);$("#d-neg").close();desenhar()}
   else if(t.dataset.per){estado.periodo=t.dataset.per;desenhar()}
   else if(t.dataset.ir){mostrar(t.dataset.ir);window.scrollTo(0,0)}
+  else if(t.dataset.pedido)abrirPedido(t.dataset.pedido,t.dataset.titulo);
+  else if(t.id==="b-ped-copia")copiar($("#d-ped").dataset.frase).then(avisoCopia);
+  else if(t.id==="b-ped-envia"){navigator.share({text:$("#d-ped").dataset.frase}).catch(function(){})}
+  else if(t.id==="b-pasta"){$("#pasta-in").value=lerPasta();$("#d-pasta").showModal()}
+  else if(t.id==="b-pasta-ok"){var v=$("#pasta-in").value.trim().replace(/^["']|["']$/g,"");try{v?localStorage.setItem(LS.pasta,v):localStorage.removeItem(LS.pasta)}catch(_){}$("#d-pasta").close();desenhar()}
   else if(t.id==="b-tema"){var c=document.documentElement.classList.toggle("claro");try{localStorage.setItem(LS.tema,c?"claro":"escuro")}catch(_){}
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=c?"#FFFFFF":"#050807";desenhar()}
   else if(t.id==="b-sair")sair();
