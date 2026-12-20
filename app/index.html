@@ -119,6 +119,8 @@ nav.abas .nome{display:none}
 .selo.r{background:var(--erro-bg);color:var(--erro)}
 .diga{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border:1px dashed var(--line2);border-radius:14px;font-size:14px;color:var(--ink2)}
 .diga b{color:var(--ink);font-weight:600}
+.so-mostra{display:flex;gap:10px;align-items:center;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--s1);font-size:13.5px;line-height:1.35;color:var(--ink2)}.so-mostra b{color:var(--ink);font-weight:600}.so-mostra svg.i{width:18px;height:18px;flex:none;color:var(--mint)}
+
 .diga svg.i{width:18px;height:18px;margin-top:1px;color:var(--mint)}
 .arq{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--ink2);min-width:0}
 .arq .p{font-family:var(--mono);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
@@ -254,6 +256,7 @@ dialog ol li::marker{color:var(--mint);font-weight:600}
   </header>
 
   <main id="conteudo">
+    <p class="so-mostra" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg><span>Este painel só mostra. <b>Para fazer, fale com o Claude no seu computador.</b></span></p>
     <section class="tela" id="t-hoje" aria-label="Hoje"></section>
     <section class="tela" id="t-jornada" aria-label="Jornada"></section>
     <section class="tela" id="t-numeros" aria-label="Números"></section>
