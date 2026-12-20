@@ -1,0 +1,131 @@
+/* Founder AI · demos do aplicativo em movimento (dados de exemplo do protótipo) */
+.app{position:relative;margin-top:34px;text-align:left;border-radius:22px;border:1px solid rgba(61,245,160,.28);background:linear-gradient(180deg,#0C1110,#070B0A);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 40px 80px -30px #000,0 0 70px -24px rgba(61,245,160,.35);overflow:hidden}
+.app-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);font:500 12.5px "Geist Mono",monospace;color:var(--mute)}
+.app-bar i{width:10px;height:10px;border-radius:50%;background:#2A3632}
+.app-bar .t{margin-left:8px;color:var(--ink);font:650 14px Geist,sans-serif}.app-bar .t b{color:var(--neon);font-weight:650}
+.app-bar .ex{margin-left:auto}.app-bar .where{display:none;color:var(--ink2);font-family:Geist,sans-serif;font-size:13.5px}.app-bar .where::before{content:'· ';color:var(--mute)}
+.app-body{display:grid;grid-template-columns:170px 1fr;min-height:400px}
+.app-nav{border-right:1px solid var(--line);padding:14px 10px;display:grid;align-content:start;gap:4px}
+.app-nav span{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;color:var(--mute);font-size:14px;transition:all .35s var(--ease)}
+.app-nav span::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}
+.app-nav span.on{background:rgba(61,245,160,.09);color:var(--ink)}.app-nav span.on::before{background:var(--neon);opacity:1;box-shadow:0 0 8px var(--neon)}
+.app-nav span.lock{opacity:.45}
+.app-stage{position:relative;padding:20px;overflow:hidden}
+.app-chw{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.app-ch{flex:1;min-width:0;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.app-ch::-webkit-scrollbar{display:none}
+.app-ch button{all:unset;cursor:pointer;flex:1 0 auto;min-width:92px;display:grid;gap:6px;padding:4px 2px}
+.app-ch button small{font:500 12px "Geist Mono",monospace;color:var(--mute);white-space:nowrap}
+.app-ch button.on small{color:var(--ink)}
+.app-ch .pr{height:3px;border-radius:3px;background:#1D2523;overflow:hidden}
+.app-ch .pr i{display:block;height:100%;width:0;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+.app-ch button.done .pr i{width:100%}
+.app-pp{all:unset;cursor:pointer;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink)}
+.app-pp:hover{border-color:var(--neon)}
+.app-pp svg{width:14px;height:14px;fill:currentColor}
+.app-cap{min-height:44px;padding:12px 16px;border-top:1px solid var(--line);background:rgba(61,245,160,.04);font-size:15px;color:var(--ink);opacity:.15;transition:opacity .5s var(--ease)}
+.app-cap.on{opacity:1}.app-cap b{color:var(--neon);font-weight:600}
+/* elementos comuns das cenas */
+.sc{display:grid;gap:12px;animation:scin .5s var(--ease)}
+@keyframes scin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sc h4{margin:0;font-size:17px;letter-spacing:-.02em}.sc .sub{margin:-6px 0 0;color:var(--mute);font-size:13.5px}
+.hide{opacity:0;transform:translateY(8px);transition:all .5s var(--ease)}.hide.on{opacity:1;transform:none}
+.card2{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.chipa{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font:500 12px "Geist Mono",monospace;padding:4px 9px;border-radius:999px;border:1px solid rgba(61,245,160,.35);color:var(--neon);background:rgba(61,245,160,.06)}
+.btnok{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;background:var(--g-fill);color:#050807;font-weight:700;font-size:14px;transition:transform .2s}
+.btnok.press{transform:scale(.94);box-shadow:var(--glow)}
+.cursor{position:absolute;width:18px;height:18px;z-index:4;pointer-events:none;transition:all .9s var(--ease);opacity:0}
+.cursor.on{opacity:1}
+.cursor::before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(0 0,0 100%,30% 72%,52% 100%,64% 94%,44% 66%,80% 66%);filter:drop-shadow(0 2px 3px #000)}
+/* chat */
+.chat{display:grid;gap:10px}
+.msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5}
+.msg.ai{background:rgba(61,245,160,.07);border:1px solid rgba(61,245,160,.22);color:var(--foam)}
+.msg.ai b{display:block;font:500 12px "Geist Mono",monospace;color:var(--neon);margin-bottom:2px;font-weight:500}
+.msg.me{justify-self:end;background:#151B1A;border:1px solid var(--line)}
+.typing::after{content:"▍";color:var(--neon);animation:tw 1s steps(1) infinite}
+.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--neon);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,100%{opacity:.25}50%{opacity:1}}
+/* mapa */
+.fases{display:grid;gap:7px}
+.fase{display:grid;grid-template-columns:22px 1fr 44px;gap:10px;align-items:center;font-size:13.5px}
+.fase .n{font:500 12px "Geist Mono",monospace;color:var(--mute)}
+.fase .bar{position:relative;height:22px;border-radius:7px;background:#121918;overflow:hidden}
+.fase .bar .d,.fase .bar .c{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 1.1s var(--ease)}
+.fase .bar .d{background:#2B4A40}.fase .bar .c{background:var(--g-fill)}
+.fase .bar span{position:relative;z-index:1;padding-left:9px;line-height:22px;color:var(--ink);font-size:12.5px}
+.fase .p{font:500 12px "Geist Mono",monospace;color:var(--ink2);text-align:right}
+.fase.now .n{color:var(--neon)}
+.leg{display:flex;gap:14px;font-size:12.5px;color:var(--mute)}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* mineração */
+.mina{display:grid;grid-template-columns:1.25fr .9fr;gap:12px}
+.plot{width:100%;height:auto;display:block}
+.plot .ax{stroke:#2C3936}.plot text{font:500 9.5px "Geist Mono",monospace;fill:#66736F}
+.plot .rule{stroke:var(--neon);stroke-dasharray:4 4;stroke-width:1;opacity:0;transition:opacity .6s}
+.plot .rule.on{opacity:.7}
+.plot .zone{fill:rgba(61,245,160,.06);opacity:0;transition:opacity .6s}.plot .zone.on{opacity:1}
+.plot .pt{fill:#8E9C99;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s var(--ease),fill .4s,opacity .4s}
+.plot .pt.on{transform:scale(1)}.plot .pt.ok{fill:var(--neon);filter:drop-shadow(0 0 5px rgba(61,245,160,.9))}.plot .pt.no{opacity:.35}
+.plot .lb{opacity:0;transition:opacity .4s}.plot .lb.on{opacity:1}
+.crit{display:grid;gap:6px;font-size:13px}
+.crit div{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);color:var(--ink2);transition:all .4s}
+.crit div b{font:500 12px "Geist Mono",monospace;color:var(--mute);font-weight:500}
+.crit div.on{border-color:rgba(61,245,160,.45);color:var(--ink)}.crit div.on b{color:var(--neon)}
+/* quadro (kanban) */
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative}
+.kcol{min-height:250px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:7px}
+.kcol>small{font:500 11.5px "Geist Mono",monospace;color:var(--mute);padding:2px 2px 4px}
+.kcol.ok{border-color:rgba(61,245,160,.4);background:rgba(61,245,160,.04)}.kcol.ok>small{color:var(--neon)}
+.kc{padding:9px;border-radius:10px;background:#151B1A;border:1px solid #2C3936;font-size:12.5px;line-height:1.35;animation:scin .45s var(--ease)}
+.kc em{display:block;font-style:normal;font:500 11px "Geist Mono",monospace;color:var(--mute);margin-top:5px}
+.kc .kp{height:3px;border-radius:3px;background:#2C3936;margin-top:7px;overflow:hidden}.kc .kp i{display:block;height:100%;width:0;background:var(--neon);transition:width 1.6s linear}
+.kcol.ok .kc{border-color:rgba(61,245,160,.5);box-shadow:0 0 18px -8px rgba(61,245,160,.8)}
+/* números */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.kpi small{display:block;color:var(--mute);font-size:12px}.kpi b{display:block;margin-top:4px;font:750 22px/1 Geist,sans-serif;letter-spacing:-.03em}
+.kpi.hi b{background:var(--g-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.line{width:100%;height:auto;display:block}
+.line path.f{fill:none;stroke:var(--neon);stroke-width:2.2;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2.2s var(--ease);filter:drop-shadow(0 0 4px rgba(61,245,160,.8))}
+.line path.g{fill:none;stroke:#8E9C99;stroke-width:1.5;stroke-dasharray:4 4;opacity:0;transition:opacity 1s 1s}
+.line.on path.f{stroke-dashoffset:0}.line.on path.g{opacity:1}
+.how{font:500 12px "Geist Mono",monospace;color:var(--neon)}
+/* CEO */
+.notif{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:14px;border-radius:14px;border:1px solid rgba(61,245,160,.4);background:rgba(61,245,160,.06)}
+.notif .av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--g-fill);color:#050807;font:700 13px Geist,sans-serif}
+.att{display:grid;gap:7px}
+.att div{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:11px;border:1px solid var(--line);font-size:14px}
+.att div::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF9F6B;flex:none}
+.att div.g::before{background:var(--neon)}
+.inp{display:flex;gap:8px;align-items:center;padding:11px 13px;border-radius:12px;border:1px solid #2C3936;background:#0C1110;font-size:14.5px;min-height:20px}
+.steps3{display:grid;gap:8px;position:relative}
+.step3{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:14px}
+.step3 .k{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:500 12px "Geist Mono",monospace;background:#151B1A;color:var(--neon)}
+.okrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;border:1px solid rgba(61,245,160,.4);background:rgba(61,245,160,.05)}
+.okrow p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.done{color:var(--neon);font:500 13px "Geist Mono",monospace}
+/* Conselho */
+.cad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.cad div{padding:9px 10px;border-radius:11px;border:1px solid var(--line);font-size:13px;transition:all .45s var(--ease);opacity:.35}
+.cad div small{display:block;color:var(--mute);font-size:11.5px}
+.cad div.on{opacity:1}.cad div.pick{border-color:rgba(61,245,160,.6);box-shadow:0 0 20px -8px rgba(61,245,160,.8);background:rgba(61,245,160,.06)}
+.par{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.par .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(61,245,160,.45);font:600 13px Geist,sans-serif;color:var(--neon)}
+.par .bx{padding:9px 12px;border-radius:12px;background:#121918;border:1px solid var(--line);font-size:14px}
+.par .bx small{display:block;font:500 11.5px "Geist Mono",monospace;color:var(--mute);margin-bottom:2px}
+.par.vs .bx{border-color:rgba(255,159,107,.45)}
+.ata2{padding:14px;border-radius:14px;border:1px solid rgba(61,245,160,.45);background:linear-gradient(180deg,rgba(61,245,160,.07),rgba(61,245,160,.01));display:grid;gap:8px}
+.ata2 .h{display:flex;justify-content:space-between;font:500 12px "Geist Mono",monospace;color:var(--mute)}
+.ata2 .dec{font-size:16px;font-weight:600}
+.ata2 .cf{font:500 12px "Geist Mono",monospace;color:var(--neon)}
+@media (max-width:760px){
+ .app-body{grid-template-columns:1fr;min-height:420px}
+ .app-nav{display:none}
+ .app-bar .where{display:inline}
+ .app-stage{padding:14px}
+ .mina{grid-template-columns:1fr}.crit{grid-template-columns:1fr 1fr}.crit div{flex-direction:column;gap:2px}
+ .kb{grid-template-columns:repeat(2,1fr)}.kcol{min-height:120px}
+ .kpis{grid-template-columns:1fr 1fr 1fr}.kpi b{font-size:17px}
+ .cad div small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hide,.cursor,.fase .bar .d,.fase .bar .c,.line path,.kc .kp i{transition:none!important}}
