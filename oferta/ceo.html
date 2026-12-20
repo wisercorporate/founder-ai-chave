@@ -13,6 +13,13 @@
 <!-- No domínio final: pixel Meta 2316267568999944 aqui (PageView; InitiateCheckout no clique do botão). -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2316267568999944');fbq('track','PageView');fbq('track','ViewContent',{content_name:'CEO AI upsell'});</script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2316267568999944&ev=PageView&noscript=1"></noscript>
+<style>
+cakto-upsell-buttons{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+cakto-upsell-accept{display:block;width:100%}
+cakto-upsell-accept::part(button){width:100%;min-height:64px;padding:16px 24px;border:0;border-radius:14px;background:linear-gradient(135deg,#3DF5A0,#D6FFE9);color:#050807;font:700 18.5px Geist,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 34px rgba(61,245,160,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+cakto-upsell-reject::part(button){background:none;border:0;color:#8FA39B;font:500 15px Geist,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:44px;cursor:pointer}
+</style>
+<script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js" defer></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="aur"></div><div class="aur b"></div><svg id="stars" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"></svg></div>
@@ -30,9 +37,9 @@
   <p class="sub">O <strong>CEO AI</strong> lê onde você parou, coordena as 8 áreas e diz o próximo passo antes de você perguntar. Mais gestão nos processos, mais velocidade de execução. <mark>Você só decide.</mark></p>
   <div class="buy">
     <div class="price"><span class="n"><small>12x</small>R$ 51,34</span><span class="c">ou R$ 497 por ano · Entra na mesma chave, pela atualização</span></div>
-    <a class="btn" data-go="ceo" href="#">Sim, quero o CEO AI na minha chave<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050807" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <cakto-upsell-buttons><cakto-upsell-accept bg-color="#3DF5A0" text-color="#000000" upsell-accept-url="https://chave.founderai.com.br/oferta/conselho-upsell.html" offer-id="ujmvd47" offer-type="upsell" upsell-reject-url="https://chave.founderai.com.br/oferta/conselho-downsell.html">Sim, quero o CEO AI na minha chave</cakto-upsell-accept><cakto-upsell-reject upsell-reject-url="https://chave.founderai.com.br/oferta/conselho-downsell.html">Não, quero seguir só com o Founder AI</cakto-upsell-reject></cakto-upsell-buttons>
     <div class="trust"><span>garantia de 7 dias</span><span>pagamento seguro</span><span>acesso por chave</span></div>
-    <a class="no" data-go="ceo_nao" href="#">Não, quero seguir só com o Founder AI</a>
+    
   </div>
 </main>
 <div class="full" hidden>
@@ -64,7 +71,7 @@
     <div class="card glass con"><h3>Mais gestão nos processos</h3><p>Cada pedido tem etapa, área responsável e aprovação. Nada se perde.</p></div>
     <div class="card glass con"><h3>Mais velocidade de execução</h3><p>As áreas andam ao mesmo tempo, sem esperar você lembrar.</p></div>
   </div>
-  <div class="final"><div class="buy"><div class="price"><span class="n"><small>12x</small>R$ 51,34</span><span class="c">ou R$ 497 por ano · entra na mesma chave, pela atualização</span></div><a class="btn" data-go="ceo" href="#">Sim, quero o CEO AI na minha chave<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050807" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="trust"><span>garantia de 7 dias</span><span>pagamento seguro</span><span>acesso por chave</span></div><a class="no" data-go="ceo_nao" href="#">Não, quero seguir só com o Founder AI</a></div></div>
+  <div class="final"><div class="buy"><div class="price"><span class="n"><small>12x</small>R$ 51,34</span><span class="c">ou R$ 497 por ano · entra na mesma chave, pela atualização</span></div><cakto-upsell-buttons><cakto-upsell-accept bg-color="#3DF5A0" text-color="#000000" upsell-accept-url="https://chave.founderai.com.br/oferta/conselho-upsell.html" offer-id="ujmvd47" offer-type="upsell" upsell-reject-url="https://chave.founderai.com.br/oferta/conselho-downsell.html">Sim, quero o CEO AI na minha chave</cakto-upsell-accept><cakto-upsell-reject upsell-reject-url="https://chave.founderai.com.br/oferta/conselho-downsell.html">Não, quero seguir só com o Founder AI</cakto-upsell-reject></cakto-upsell-buttons><div class="trust"><span>garantia de 7 dias</span><span>pagamento seguro</span><span>acesso por chave</span></div></div></div>
   <p class="lead" style="font-size:15px">Licença anual, renovação pelo mesmo preço. Recusar não tira nada do Founder AI que você acabou de comprar.</p>
 </section>
 </div>
