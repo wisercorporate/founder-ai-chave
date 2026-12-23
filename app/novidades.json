@@ -1,0 +1,221 @@
+{
+ "atual": "10.31.0",
+ "versoes": [
+  {
+   "v": "10.31.0",
+   "data": "23/12/2026",
+   "itens": [
+    {
+     "t": "As telas mudam sozinhas",
+     "d": "Com a tela aberta, o Founder AI olha o seu negócio a cada poucos segundos. Montou uma página, fez um criativo, terminou um passo, entrou uma venda: a jornada, a Central e as telas das áreas se refazem na hora, sem você pedir. A tela aberta como arquivo passa sozinha para o endereço vivo; se o servidor estiver desligado, o rodapé avisa desde quando a tela está parada e mostra o botão para ligar."
+    },
+    {
+     "t": "O botão abre o Claude com o pedido escrito",
+     "d": "Tocar num botão da tela abre o Claude numa conversa nova, na pasta do seu cofre, com o pedido já escrito. Você confere e aperta Enter. Nada é enviado sozinho. No painel ao lado da conversa, continua valendo o \"vai\"."
+    },
+    {
+     "t": "A venda aparece sozinha",
+     "d": "Com a chave de API da Cakto no computador (opcional, sem custo à parte; \"vamos conectar as ferramentas\"), a tela lê os pedidos pagos a cada 5 minutos e mostra vendas e faturamento do dia, com a fonte. Sem a chave, as vendas entram quando você diz \"lê os meus números\". A primeira venda lida já marca o passo da jornada."
+    },
+    {
+     "t": "A Central abre pelo resultado",
+     "d": "Faturamento, anúncio, o que sobra depois do anúncio, custo por venda e retorno ficam no topo. Depois vêm o que espera por você, a equipe e o que acabou de acontecer."
+    },
+    {
+     "t": "O Caixa mostra a venda que ainda não foi lançada",
+     "d": "Se o funil já tem venda no mês e o caixa está vazio, a tela mostra as vendas e o botão \"Lançar essas vendas no caixa\"."
+    },
+    {
+     "t": "CEO e Conselho com campo de pedido",
+     "d": "Você escreve na própria tela o resultado que quer da equipe ou a decisão que quer levar à mesa, e o Claude abre com o seu texto. O Conselho sem ata mostra as nove cadeiras."
+    },
+    {
+     "t": "Números com uma etapa só",
+     "d": "Funil que só tem a venda mostra a venda e diz o que falta ligar para as outras etapas aparecerem."
+    }
+   ]
+  },
+  {
+   "v": "10.30.2",
+   "data": "21/12/2026",
+   "itens": [
+    {
+     "t": "O retrato da página sem menu fora do lugar",
+     "d": "Em página com menu grudado no topo ou barra fixa no pé, o retrato saía com o menu por cima do texto, no meio da imagem. Agora o menu fica no lugar dele, no topo, e a barra fixa do pé não entra no retrato."
+    }
+   ]
+  },
+  {
+   "v": "10.30.1",
+   "data": "21/12/2026",
+   "itens": [
+    {
+     "t": "O visual da página de vendas na tela Página",
+     "d": "A tela mostra a página como o visitante vê, no computador e no celular, dentro de uma moldura que rola até o fim. É o retrato da página de verdade: do endereço no ar ou da página montada no seu computador, tirado pelo Chrome uma vez por dia, quando as telas são montadas. O botão \"Atualizar o retrato\" tira de novo na hora. Sem página montada, sem endereço ou sem o Chrome, a tela diz o que falta; nunca desenha uma página de mentira."
+    }
+   ]
+  },
+  {
+   "v": "10.30.0",
+   "data": "20/12/2026",
+   "itens": [
+    {
+     "t": "A Central do negócio, ao vivo",
+     "d": "A primeira tela da barra mostra, em um lugar só: o que espera por você (ações do dia, tarefas do CEO, peças em revisão e atendimentos em aberto, cada um com o seu botão), a equipe agora (os 16 profissionais em volta de você; acende quem acabou de mexer no negócio), o dinheiro (faturamento, anúncio, custo por venda, retorno e o gargalo) e a linha do tempo do que acabou de acontecer. Aberta pelo servidor da tela, ela se atualiza sozinha a cada 5 segundos."
+    },
+    {
+     "t": "Uma tela para cada área, com os dados do seu cofre",
+     "d": "Números, Tráfego, Página, Caixa, Atendimento, CEO e Conselho ganharam tela própria, com a mesma barra para ir de uma à outra. Cada tela diz de onde veio o número. Área sem dado mostra o que falta e o botão que começa. CEO e Conselho não instalados mostram uma prévia."
+    },
+    {
+     "t": "O funil desenhado e a fonte de cada número",
+     "d": "Números e Tráfego mostram o funil em desenho, com o volume de cada etapa e a taxa de passagem de uma para a outra. O Tráfego mostra a imagem de cada anúncio da campanha ao lado do gasto, das vendas e do custo por venda. Cada tela termina dizendo de onde veio cada número (Meta, Cakto, player, caixa), quando foi lido e onde está guardado. Sem leitura, o campo fica vazio: a tela não estima."
+    },
+    {
+     "t": "A conta da meta",
+     "d": "Na tela Números, você arrasta quanto quer que sobre por mês e vê quantas vendas por dia isso pede, quanto de anúncio, quantas pessoas na página e quantas vezes o seu ritmo de hoje. A conta usa só os números do seu funil. É conta, não promessa."
+    },
+    {
+     "t": "A jornada mostra mais",
+     "d": "O passo 6 mostra os cartões do garimpo e a oferta escolhida. O passo 14 mostra o funil etapa por etapa."
+    },
+    {
+     "t": "O Suporte acompanha a instalação",
+     "d": "Um agente só de suporte se apresenta no primeiro minuto, diz em que passo você está e conduz até a conferência final. Depois, é só dizer \"suporte Founder AI\" a qualquer hora."
+    },
+    {
+     "t": "A instalação tem um caminho só",
+     "d": "Aplicativo do Claude, aba Code, pasta Documentos e o pedido de instalação que está na página da chave. Leva de 15 a 25 minutos. O terminal fica só para quando o aplicativo não abre."
+    },
+    {
+     "t": "Sem endereço de suporte por preencher",
+     "d": "Os guias e a base de suporte apontam para a página da chave (chave.founderai.com.br) e para o Suporte dentro da conversa. Compra e reembolso são tratados pela Cakto. O envio de chamado, que era do modelo antigo, foi desligado: nada sai do seu computador."
+    }
+   ]
+  },
+  {
+   "v": "10.29.2",
+   "data": "20/12/2026",
+   "itens": [
+    {
+     "t": "Os botões da tela respondem sempre",
+     "d": "Cada botão da tela do Founder AI (próximo passo, Biblioteca, Gerar minha versão, CEO, Conselho, os pedidos e o aprovar das ações do dia) mostra, no pé da tela, a frase pronta para dizer na conversa (\"abre a Biblioteca\", \"roda a equipe do CEO\"). Funciona até quando o painel abre a tela com os scripts desligados. Os cadeados do CEO e do Conselho abrem a prévia do mesmo jeito."
+    },
+    {
+     "t": "O Claude sabe o que você tocou",
+     "d": "A tela agora abre por um servidor que roda só no seu computador (servir.py, endereço 127.0.0.1, nada vai para a internet). Cada toque fica guardado, e no seu \"vai\" o Claude lê qual foi."
+    },
+    {
+     "t": "O contador da jornada acerta mais",
+     "d": "A Ficha-DNA aprovada conta a marca (6b) como feita, mesmo escrita com títulos diferentes do molde; a COP aprovada conta a oferta (9). O passo do player (10b) só aparece quando a VSL já tem o vídeo pronto. O passo 14 só fica feito com o funil ligado na otimização e um relatório de resultado aprovado. A primeira venda só conta pela linha \"marco cumprido: primeira venda\"."
+    },
+    {
+     "t": "O app diz que só mostra",
+     "d": "Em chave.founderai.com.br/app, a frase \"Para fazer, fale com o Claude no seu computador\" fica no topo. Quem usa o Claude com bloqueio de rede tem os dois endereços do app em _Sistema/Conectores.md."
+    }
+   ]
+  },
+  {
+   "v": "10.29.1",
+   "data": "19/12/2026",
+   "itens": [
+    {
+     "t": "Os complementos com o nome certo: CEO e Conselho",
+     "d": "Em todo texto que você lê (instalação, atualização, suporte, jornada, otimização, contratos e as skills dos complementos), o \"Founder CEO\" passa a se chamar CEO e o \"Founder Conselho\" passa a se chamar Conselho. Para pedir: \"instala o CEO\", \"instala o Conselho\", \"cria a tarefa agendada do CEO\"."
+    },
+    {
+     "t": "CEO: o Revisor só aprova o que foi entregue",
+     "d": "Antes, uma tarefa em andamento podia ser aprovada sem entrega. Agora a fila recusa e pede a entrega primeiro; devolver continua valendo."
+    },
+    {
+     "t": "CEO: a instalação não diz mais que o relógio já existe sem saber",
+     "d": "Quem vem da equipe antiga é levado a criar a tarefa agendada e a janela; quem só atualiza é lembrado de conferir em Agendados."
+    },
+    {
+     "t": "",
+     "d": "As pastas não mudam de nome (06-Dados/Founder CEO/, 06-Dados/Founder Conselho/ e _Sistema/Fabrica/Founder CEO/ seguem onde estão), para nada se perder em quem já usa. A skill e o agente continuam com o mesmo código (founder-ceo, founder-conselho)."
+    }
+   ]
+  },
+  {
+   "v": "10.29.0",
+   "data": "19/12/2026",
+   "itens": [
+    {
+     "t": "O Founder AI agora tem app e painel web",
+     "d": "Em chave.founderai.com.br/app você acompanha o seu negócio pelo celular ou por qualquer navegador: a trilha da jornada, o passo em que você está, as ações do dia e os números do funil (faturamento, anúncio, vendas, custo por venda e o funil etapa por etapa, em 7 ou 30 dias)."
+    },
+    {
+     "t": "Instala como aplicativo, sem loja",
+     "d": "No celular, abra o endereço e escolha \"Adicionar à tela inicial\" (a tela Conta mostra o passo a passo). Abre em tela cheia, com tema escuro ou claro, e mostra o último retrato mesmo sem internet."
+    },
+    {
+     "t": "Entra com a chave e o e-mail da compra",
+     "d": "Quem tem mais de um negócio troca de um para o outro no topo."
+    },
+    {
+     "t": "Só o resumo sai do seu computador",
+     "d": "Toda vez que a tela do Founder AI é atualizada no Claude, o resumo vai junto: nomes dos passos, estados, ações do dia e números. Os arquivos do seu negócio (copy, páginas, vídeos, imagens) não sobem. Para desligar, diga \"desliga o painel web\": o envio para e o que já subiu é apagado."
+    },
+    {
+     "t": "",
+     "d": "O trabalho continua no Claude. O app mostra e lembra; aprovar e executar é na conversa."
+    }
+   ]
+  },
+  {
+   "v": "10.28.1",
+   "data": "18/12/2026",
+   "itens": [
+    {
+     "t": "Vídeo mais nítido na tela",
+     "d": "A prévia de cada peça ficou maior e mais fluida (480 px, 8 segundos)."
+    },
+    {
+     "t": "Capa que mostra o criativo",
+     "d": "A capa agora sai do meio do trecho. Antes saía do começo, e vídeo que abre em preto ficava com a capa preta."
+    },
+    {
+     "t": "Cartões maiores na tela cheia",
+     "d": "Com a tela larga, as peças com vídeo crescem e ocupam a linha, em vez de ficarem pequenas com um vazio ao lado. A sombra por cima do vídeo ficou mais leve."
+    }
+   ]
+  },
+  {
+   "v": "10.28.0",
+   "data": "18/12/2026",
+   "itens": [
+    {
+     "t": "O vídeo aparece na tela, rodando",
+     "d": "Em Criativos e vídeos, Copy e página e Campanha no ar, cada peça mostra o próprio vídeo, rodando sozinho e sem som, como um GIF. Peça de imagem mostra a imagem. Um toque abre o vídeo inteiro, com som."
+    },
+    {
+     "t": "O garimpo também",
+     "d": "Cada garimpo mostra na tela o primeiro criativo ou print que guardou."
+    },
+    {
+     "t": "Vitrine de Ofertas que abre em qualquer lugar",
+     "d": "Os criativos e os prints agora vão dentro da própria Vitrine, em versão leve. Antes a Vitrine só apontava para os arquivos, e eles sumiam quando a tela abria fora da pasta de mídia ou quando o nome tinha espaço ou acento. O botão \"Som\" troca a prévia pelo vídeo inteiro."
+    },
+    {
+     "t": "",
+     "d": "A prévia é feita com o ffmpeg, que a instalação já traz, e fica guardada na pasta de mídia (_Sistema/previas/). Vídeo .mov, que o navegador não toca, passa a aparecer. Sem ffmpeg, a tela aponta para o arquivo, como antes."
+    }
+   ]
+  },
+  {
+   "v": "10.27.0",
+   "data": "18/12/2026",
+   "itens": [
+    {
+     "t": "Cada profissional com o nome da profissão",
+     "d": "Antes, o agente \"Página\" se confundia com fazer uma página, e o mesmo com \"Marca\", \"Imagem\" e \"Vídeo\". Agora cada um tem o nome de quem faz o trabalho: Pesquisador de Mercado (era Espião), Copywriter de Oferta, de Conteúdo e de Conversa (eram Copy de...), Estrategista de Marca (era Marca), Designer Gráfico (era Imagem), Web Designer (era Página), Editor de Vídeo (era Vídeo), Gestor de Tráfego, Desenvolvedor (era Dev), Engenheiro de IA (era Mestre de Skills), Analista de Dados (era Oráculo) e Analista Financeiro (era Financeiro). Atendente, Revisor e Social Media continuam."
+    },
+    {
+     "t": "",
+     "d": "Os nomes novos valem em tudo: no pedido direto (@web-designer, @pesquisador-de-mercado), nas instruções de cada um, no Mapa de Skills, nos contratos e na tela do Founder AI. Os arquivos com os nomes antigos saem na atualização e ficam guardados na cópia, como sempre."
+    }
+   ]
+  }
+ ]
+}
