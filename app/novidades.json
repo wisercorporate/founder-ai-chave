@@ -1,6 +1,32 @@
 {
- "atual": "10.31.0",
+ "atual": "10.32.0",
  "versoes": [
+  {
+   "v": "10.32.0",
+   "data": "23/12/2026",
+   "itens": [
+    {
+     "t": "O gasto de hoje, de hora em hora",
+     "d": "Uma tarefa agendada nova e opcional, \"Leitura dos números\", lê a campanha na Meta a cada hora e guarda gasto, cliques e visitas do dia. A tela aberta muda sozinha e mostra a hora da leitura. A leitura junta o que veio com o que o dia já tinha: a venda lida da Cakto fica como está."
+    },
+    {
+     "t": "O retrato da página acompanha a página",
+     "d": "Mexeu na página montada no seu computador, a tela Página refaz o retrato em menos de um minuto, sem esperar o dia seguinte."
+    },
+    {
+     "t": "O Caixa mostra a sobra ao vivo",
+     "d": "Antes do lançamento, a tela já mostra as vendas do mês menos o anúncio lido, com o aviso de que taxa e imposto ainda não entraram. O resultado de verdade continua saindo do lançamento."
+    },
+    {
+     "t": "O radar dos anúncios",
+     "d": "Uma tarefa agendada nova e opcional mede de novo, todo dia, na biblioteca de anúncios da Meta, as ofertas dos nichos que você já garimpou: o que continua no ar, o que saiu e o que apareceu. O dossiê e a Vitrine de Ofertas ficam em dia, com os anúncios reais."
+    },
+    {
+     "t": "A Biblioteca da Wiser em dia",
+     "d": "Para quem já usa a Biblioteca, o Founder AI traz a versão nova uma vez por dia e refaz a Vitrine, sem você pedir."
+    }
+   ]
+  },
   {
    "v": "10.31.0",
    "data": "23/12/2026",
@@ -200,20 +226,6 @@
     {
      "t": "",
      "d": "A prévia é feita com o ffmpeg, que a instalação já traz, e fica guardada na pasta de mídia (_Sistema/previas/). Vídeo .mov, que o navegador não toca, passa a aparecer. Sem ffmpeg, a tela aponta para o arquivo, como antes."
-    }
-   ]
-  },
-  {
-   "v": "10.27.0",
-   "data": "18/12/2026",
-   "itens": [
-    {
-     "t": "Cada profissional com o nome da profissão",
-     "d": "Antes, o agente \"Página\" se confundia com fazer uma página, e o mesmo com \"Marca\", \"Imagem\" e \"Vídeo\". Agora cada um tem o nome de quem faz o trabalho: Pesquisador de Mercado (era Espião), Copywriter de Oferta, de Conteúdo e de Conversa (eram Copy de...), Estrategista de Marca (era Marca), Designer Gráfico (era Imagem), Web Designer (era Página), Editor de Vídeo (era Vídeo), Gestor de Tráfego, Desenvolvedor (era Dev), Engenheiro de IA (era Mestre de Skills), Analista de Dados (era Oráculo) e Analista Financeiro (era Financeiro). Atendente, Revisor e Social Media continuam."
-    },
-    {
-     "t": "",
-     "d": "Os nomes novos valem em tudo: no pedido direto (@web-designer, @pesquisador-de-mercado), nas instruções de cada um, no Mapa de Skills, nos contratos e na tela do Founder AI. Os arquivos com os nomes antigos saem na atualização e ficam guardados na cópia, como sempre."
     }
    ]
   }
