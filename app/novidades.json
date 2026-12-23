@@ -1,6 +1,16 @@
 {
- "atual": "10.32.0",
+ "atual": "10.32.1",
  "versoes": [
+  {
+   "v": "10.32.1",
+   "data": "23/12/2026",
+   "itens": [
+    {
+     "t": "Vendas da Cakto no Mac",
+     "d": "Em alguns Macs a leitura sozinha das vendas parava com erro de certificado, mesmo com a chave de API certa. Agora ela usa os certificados do próprio Mac e lê normalmente."
+    }
+   ]
+  },
   {
    "v": "10.32.0",
    "data": "23/12/2026",
@@ -204,28 +214,6 @@
     {
      "t": "Cartões maiores na tela cheia",
      "d": "Com a tela larga, as peças com vídeo crescem e ocupam a linha, em vez de ficarem pequenas com um vazio ao lado. A sombra por cima do vídeo ficou mais leve."
-    }
-   ]
-  },
-  {
-   "v": "10.28.0",
-   "data": "18/12/2026",
-   "itens": [
-    {
-     "t": "O vídeo aparece na tela, rodando",
-     "d": "Em Criativos e vídeos, Copy e página e Campanha no ar, cada peça mostra o próprio vídeo, rodando sozinho e sem som, como um GIF. Peça de imagem mostra a imagem. Um toque abre o vídeo inteiro, com som."
-    },
-    {
-     "t": "O garimpo também",
-     "d": "Cada garimpo mostra na tela o primeiro criativo ou print que guardou."
-    },
-    {
-     "t": "Vitrine de Ofertas que abre em qualquer lugar",
-     "d": "Os criativos e os prints agora vão dentro da própria Vitrine, em versão leve. Antes a Vitrine só apontava para os arquivos, e eles sumiam quando a tela abria fora da pasta de mídia ou quando o nome tinha espaço ou acento. O botão \"Som\" troca a prévia pelo vídeo inteiro."
-    },
-    {
-     "t": "",
-     "d": "A prévia é feita com o ffmpeg, que a instalação já traz, e fica guardada na pasta de mídia (_Sistema/previas/). Vídeo .mov, que o navegador não toca, passa a aparecer. Sem ffmpeg, a tela aponta para o arquivo, como antes."
     }
    ]
   }
