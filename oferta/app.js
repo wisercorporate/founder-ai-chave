@@ -79,7 +79,7 @@ const CEO=[
 ];
 
 /* ---------- cenas do Conselho AI ---------- */
-const CAD=[["Atena","Estratégia"],["Ceres","Oferta"],["Hermes","Vendas"],["Íris","Marketing"],["Dédalo","Produto"],["Plutus","Números"],["Atlas","Operações"],["Prometeu","Tecnologia"],["Fênix","Risco"]];
+const CAD=[["Atlas","Estratégia"],["Ceres","Oferta"],["Hermes","Vendas"],["Íris","Marketing"],["Prometeu","Produto"],["Plutus","Finanças"],["Dédalo","Operações"],["Atena","Pessoas"],["Fênix","Crescimento"]];
 const CONS=[
  {t:'Os 9 conselheiros',nav:6,d:7500,cap:'Nove conselheiros, um por área do negócio. Pergunta rápida vai para um. <b>Decisão grande pede uma mesa.</b>',
   h:`<div class="sc"><h4>Conselho</h4><p class="sub">consulte um, abra uma mesa ou releia as atas</p><div class="cad">${CAD.map(c=>`<div><b>${c[0]}</b><small>${c[1]}</small></div>`).join('')}</div></div>`,
@@ -91,8 +91,8 @@ const CONS=[
  {t:'O contraponto',nav:6,d:10500,cap:'Um faz contraponto ao outro. <b>É o olhar que você não teria sozinho.</b>',
   h:`<div class="sc"><h4>Subo o preço de R$ 397 para R$ 497?</h4>
    <div class="par hide" data-i="0"><span class="av">C</span><div class="bx"><small>Ceres · Oferta</small>Subir só junto com um bônus novo.</div></div>
-   <div class="par vs hide" data-i="1"><span class="av">F</span><div class="bx"><small>Fênix · Risco · contraponto</small>Testar em metade do tráfego antes.</div></div>
-   <div class="par hide" data-i="2"><span class="av">P</span><div class="bx"><small>Plutus · Números</small>Conferi a conta: os números batem com a tela Números.</div></div></div>`,
+   <div class="par vs hide" data-i="1"><span class="av">F</span><div class="bx"><small>Fênix · Crescimento · contraponto</small>E quem já é cliente, fica? Teste em metade do tráfego antes.</div></div>
+   <div class="par hide" data-i="2"><span class="av">P</span><div class="bx"><small>Plutus · Finanças</small>A margem melhora, se a venda não cair. Falta esse número.</div></div></div>`,
   s:[[400,r=>qa(r,'.par').forEach((d,i)=>setTimeout(()=>on(d),still?0:i*2200))]]},
  {t:'A ata e a sua decisão',nav:6,d:10000,cap:'A ata chega conferida. <b>Quem decide é você.</b> Com o CEO, a decisão vira pedido com um clique.',
   h:`<div class="sc"><div class="ata2 hide" data-s="a"><div class="h"><span>ata · hoje, 08:30</span><span>exemplo</span></div><div class="dec">Testar R$ 497 em metade do tráfego por 7 dias, com o bônus novo.</div><span class="cf">✓ Conferida: sem número inventado.</span>
