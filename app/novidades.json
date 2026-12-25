@@ -1,6 +1,44 @@
 {
- "atual": "10.34.0",
+ "atual": "10.34.1",
  "versoes": [
+  {
+   "v": "10.34.1",
+   "data": "25/12/2026",
+   "itens": [
+    {
+     "t": "\"Confirmado\" mais rigoroso com dia antigo",
+     "d": "Um dia de números guardado em versão anterior, com a fonte escrita em texto, só conta como prova quando o trecho cita a fonte pelo nome inteiro e não diz que ela ficou sem leitura (não, sem, falta, aguardando, pendente, desligada). \"Meta ainda não conectada\" não confirma mais o gasto do anúncio, e \"metade\" não é lida como Meta."
+    },
+    {
+     "t": "A fonte escrita em texto aparece na tela",
+     "d": "Nesses dias antigos, o número mostra a fonte como foi declarada, em vez de \"arquivos do funil\". Esse texto fica só na tela do computador: para o painel web continuam indo só os nomes das fontes."
+    },
+    {
+     "t": "\"Espera o seu ok\" não diz mais que nada espera quando não leu",
+     "d": "Se o arquivo das ações do dia não abre, o cartão mostra \"sem leitura\" e o aviso no alto diz o que ficou de fora."
+    },
+    {
+     "t": "Um arquivo de números estragado não esconde os outros",
+     "d": "Com dias lidos e um arquivo que não abre, a tela diz o que leu e avisa o que faltou, em vez de \"Números não lidos\"."
+    },
+    {
+     "t": "Arquivo oculto não trava a leitura do dia",
+     "d": "O arquivo \"._nome\" que o Mac cria em disco externo ou pasta de rede é ignorado pela tela e pelo diagnóstico do dia, e não esconde mais a primeira venda. Um dia que não abre também não esconde a venda dos outros dias."
+    },
+    {
+     "t": "Data sempre no mesmo formato",
+     "d": "Um dia registrado como \"2026-12-9\" é guardado como \"2026-12-09\", e a tela lê a venda dele. Vale também quando a leitura junta o número a um dia que já estava guardado com a data antiga."
+    },
+    {
+     "t": "Arquivo em branco reconhecido em qualquer computador",
+     "d": "A partir da próxima atualização, os moldes antigos de negócio e de projeto ficam também dentro do cofre, em _Sistema/Modelos/Projetos-Anteriores/. Com isso, o arquivo em branco criado de um molde antigo não conta como trabalho feito nem em outro computador, nem quando o molde saiu do produto ou mudou de nome, nem quando o cofre mudou de pasta."
+    },
+    {
+     "t": "Texto mais exato sobre a internet",
+     "d": "A descrição de quando a tela ligada sai para a internet agora diz com que frequência o retrato da página de vendas é tirado e que a página montada no computador pode pedir o que ela carrega de fora."
+    }
+   ]
+  },
   {
    "v": "10.34.0",
    "data": "25/12/2026",
@@ -121,7 +159,7 @@
     },
     {
      "t": "Arquivo fora do formato não trava a tela ligada",
-     "d": "Quando uma parte do negócio não pode ser lida, o aviso aparece no alto em poucos segundos, com o botão para pedir a conferência, e some sozinho quando o arquivo volta ao formato. Arquivo de números que existe e não abre (cortado, vazio, com o bloco errado) entra nesse aviso com o nome dele, em vez de virar zero ou \"não há dia lido\". A tela antiga da jornada, quando não pode ser refeita, diz que parou em vez de recarregar sem fim, e o motivo fica em Telas-erro.txt, ao lado das telas."
+     "d": "Quando uma parte do negócio não pode ser lida, o aviso aparece no alto em poucos segundos, com o botão para pedir a conferência, e some sozinho quando o arquivo volta ao formato. Arquivo de números que existe e não abre (cortado, vazio, com o bloco errado) entra nesse aviso, e o pedido de conferência já leva o nome dele, em vez de virar zero ou \"não há dia lido\". A tela antiga da jornada, quando não pode ser refeita, diz que parou em vez de recarregar sem fim, e o motivo fica em Telas-erro.txt, ao lado das telas."
     },
     {
      "t": "Fonte de cada número sempre em bloco",
@@ -280,28 +318,6 @@
     {
      "t": "O app diz que só mostra",
      "d": "Em chave.founderai.com.br/app, a frase \"Para fazer, fale com o Claude no seu computador\" fica no topo. Quem usa o Claude com bloqueio de rede tem os dois endereços do app em _Sistema/Conectores.md."
-    }
-   ]
-  },
-  {
-   "v": "10.29.1",
-   "data": "19/12/2026",
-   "itens": [
-    {
-     "t": "Os complementos com o nome certo: CEO e Conselho",
-     "d": "Em todo texto que você lê (instalação, atualização, suporte, jornada, otimização, contratos e as skills dos complementos), o \"Founder CEO\" passa a se chamar CEO e o \"Founder Conselho\" passa a se chamar Conselho. Para pedir: \"instala o CEO\", \"instala o Conselho\", \"cria a tarefa agendada do CEO\"."
-    },
-    {
-     "t": "CEO: o Revisor só aprova o que foi entregue",
-     "d": "Antes, uma tarefa em andamento podia ser aprovada sem entrega. Agora a fila recusa e pede a entrega primeiro; devolver continua valendo."
-    },
-    {
-     "t": "CEO: a instalação não diz mais que o relógio já existe sem saber",
-     "d": "Quem vem da equipe antiga é levado a criar a tarefa agendada e a janela; quem só atualiza é lembrado de conferir em Agendados."
-    },
-    {
-     "t": "",
-     "d": "As pastas não mudam de nome (06-Dados/Founder CEO/, 06-Dados/Founder Conselho/ e _Sistema/Fabrica/Founder CEO/ seguem onde estão), para nada se perder em quem já usa. A skill e o agente continuam com o mesmo código (founder-ceo, founder-conselho)."
     }
    ]
   }
