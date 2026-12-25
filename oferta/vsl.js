@@ -2,16 +2,32 @@
 const C=window.PAGE||{},$=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* VSL: mp4 em C.video ou player (Vturb/Panda) em C.embed */
 const scr=$('.scr'),snd=$('.snd');let vid=null;
-if(C.embed){scr.insertAdjacentHTML('afterbegin',C.embed);snd.hidden=true}
+/* com vídeo, saem os enfeites que ficariam por cima dele */
+if(C.embed||C.video)scr.querySelectorAll('.rec,.wm,#tide,.shine').forEach(e=>e.remove());
+let som=false; /* a prévia sem som não conta como vídeo assistido */
+if(C.embed){scr.insertAdjacentHTML('afterbegin',C.embed);snd.hidden=true;
+/* script colado por innerHTML não roda: recria para o player carregar */
+scr.querySelectorAll('script').forEach(o=>{const n=document.createElement('script');for(const a of o.attributes)n.setAttribute(a.name,a.value);n.textContent=o.textContent;o.replaceWith(n)})}
 else if(C.video){vid=document.createElement('video');vid.muted=true;vid.autoplay=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='metadata';vid.src=C.video;scr.prepend(vid);vid.play().catch(()=>{})}
-snd.addEventListener('click',()=>{if(vid){vid.muted=false;vid.currentTime=0;vid.play().catch(()=>{})}snd.hidden=true});
-/* botão aparece depois de C.reveal segundos */
-const buy=$('.buy'),R=+C.reveal||0;
-if(R>0){buy.hidden=true;const t0=Date.now();const k=()=>{const s=vid?vid.currentTime:(Date.now()-t0)/1000;s>=R?buy.hidden=false:setTimeout(k,500)};k()}
-/* página completa: aparece depois de C.pagina segundos de vídeo. Prévia: ?ver=tudo mostra já; ?ver=video esconde */
-const full=document.querySelectorAll('.full'),F=+C.pagina||0,ver=new URLSearchParams(location.search).get('ver');
-const showFull=()=>full.forEach(el=>el.hidden=false);
-if(full.length){if(ver==='tudo')showFull();else if(ver!=='video'){if(F<=0)showFull();else{const t1=Date.now();const k2=()=>{const s=vid?vid.currentTime:(Date.now()-t1)/1000;s>=F?showFull():setTimeout(k2,500)};k2()}}}
+snd.addEventListener('click',()=>{if(vid){som=true;vid.muted=false;vid.currentTime=0;vid.play().catch(()=>{})}snd.hidden=true});
+/* trava da página: abre só com título e vídeo e destrava tudo de uma vez quando o vídeo ASSISTIDO chega em C.pitch.
+   Quem já destravou volta com a página aberta. Prévia: ?ver=tudo abre · ?ver=video (ou ?fechada) mantém fechada */
+const root=document.documentElement,full=document.querySelectorAll('.full'),P0=new URLSearchParams(location.search),ver=P0.get('ver');
+const fechada=ver==='video'||P0.has('fechada'),temVideo=!!(C.video||C.embed),PITCH=+C.pitch||0;
+const CH='fai-aberta:'+(location.pathname.split('/').pop()||'index').replace(/\.html$/,'');
+const showFull=()=>{root.classList.remove('vsl-bloqueada');full.forEach(el=>el.hidden=false);setTimeout(()=>dispatchEvent(new Event('resize')),60)};
+const tempo=()=>{if(vid)return som?vid.currentTime:NaN;
+const el=scr.querySelector('vturb-smartplayer'),s=window.smartplayer,inst=s&&s.instances&&s.instances[0];if(el&&el.inSmartAutoPlay)return NaN;
+const v=el&&((el.shadowRoot&&el.shadowRoot.querySelector('video'))||el.querySelector('video'));
+return [el&&el.currentTime,inst&&inst.video&&inst.video.currentTime,inst&&inst.currentTime,v&&v.currentTime].find(n=>typeof n==='number'&&isFinite(n)&&n>0)??NaN};
+let guardada=false;try{guardada=localStorage.getItem(CH)==='1'}catch(e){}
+if(ver==='tudo')showFull();
+else if(fechada)root.classList.add('vsl-bloqueada');
+else if(!temVideo)setTimeout(showFull,(+C.semVideo||0)*1000);
+else if(guardada)showFull();
+else{let foi=false,iv;const abre=()=>{if(foi)return;foi=true;clearInterval(iv);try{localStorage.setItem(CH,'1')}catch(e){}showFull()};
+iv=setInterval(()=>{if(tempo()>=PITCH)abre()},500);
+addEventListener('message',e=>{const f=scr.querySelector('iframe');if(!f||e.source!==f.contentWindow)return;let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(d&&Number(d.currentTime)>=PITCH)abre()})}
 for(const a of document.querySelectorAll('.prev .tg a')){const v=a.dataset.ver;if((ver||'video')===v)a.classList.add('on')}
 const Q=new URLSearchParams(location.search);Q.delete('ver');const qs=Q.toString();
 for(const a of document.querySelectorAll('[data-go]')){let u=(C.links||{})[a.dataset.go];if(!u)continue;if(qs)u+=(u.includes('?')?'&':'?')+qs;a.href=u;

@@ -206,3 +206,6 @@ h1{font-size:clamp(30px,4.6vw,56px)}
 /* QA 17/12 */
 @media(max-width:820px){.st{font-size:11px}.orbit{width:min(88vw,520px)}}
 @media(prefers-reduced-motion:reduce){.aura svg circle{display:none}}
+/* página travada: só título e vídeo, até o segundo do preço. A linha da empresa (CNPJ) continua à vista */
+.vsl-bloqueada .buy,.vsl-bloqueada .full,.vsl-bloqueada .bar,.vsl-bloqueada footer p:not(.legal){display:none!important}
+footer .legal{color:#8FA39B;margin-bottom:8px}

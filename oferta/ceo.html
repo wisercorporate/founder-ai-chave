@@ -76,15 +76,17 @@ cakto-upsell-reject::part(button){background:none;border:0;color:#8FA39B;font:50
   <p class="lead" style="font-size:15px">Licença anual, renovação pelo mesmo preço. Recusar não tira nada do Founder AI que você acabou de comprar.</p>
 </section>
 </div>
-<footer><p>Founder AI é um produto Wiser Corporate. Claude é marca da Anthropic e exige plano pago, contratado à parte.</p><p>Não há garantia de resultado financeiro. O resultado depende da sua execução.</p></footer>
+<footer><p class="legal">Wiser Corporate Ltda · CNPJ 39.843.828/0001-47</p><p>Founder AI é um produto Wiser Corporate. Claude é marca da Anthropic e exige plano pago, contratado à parte.</p><p>Não há garantia de resultado financeiro. O resultado depende da sua execução.</p></footer>
 <script>
 window.PAGE={
   video:'',   /* URL do mp4 da VSL */
   embed:'',   /* ou o código do player (Vturb, Panda) */
-  pagina:90, /* segundos de vídeo até a página completa aparecer [AJUSTAR] */
-  reveal:0,   /* segundos de vídeo até o botão aparecer; 0 = já visível */
+  pitch:240,   /* segundo do vídeo ASSISTIDO em que destrava tudo: botão, página e rodapé (preço perto de 4:00 no roteiro) [AJUSTAR depois da edição] */
+  semVideo:90, /* só enquanto não há vídeo: segundos de relógio até a página completa; o botão já aparece */
   links:{fai:'https://pay.cakto.com.br/jft6jht_1458979',ceo:'https://pay.cakto.com.br/ujmvd47_1460022',cons:'https://pay.cakto.com.br/x6omphb_1460028',ceo_nao:'conselho-downsell.html',fim:'https://chave.founderai.com.br'}
 };
+/* com vídeo, a página nasce travada: só título e vídeo. Quem destrava é o vsl.js */
+if(PAGE.video||PAGE.embed)document.documentElement.classList.add('vsl-bloqueada');
 </script>
 <script src="vsl.js" defer></script>
 <script src="pagina.js" defer></script>

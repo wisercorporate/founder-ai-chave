@@ -59,15 +59,17 @@ cakto-upsell-reject::part(button){background:none;border:0;color:#8FA39B;font:50
   <p class="lead" style="font-size:15px">Licença anual, renovação pelo mesmo preço. Entra na mesma chave, pela atualização.</p>
 </section>
 </div>
-<footer><p>Founder AI é um produto Wiser Corporate. Claude é marca da Anthropic e exige plano pago, contratado à parte.</p><p>Não há garantia de resultado financeiro. O resultado depende da sua execução.</p></footer>
+<footer><p class="legal">Wiser Corporate Ltda · CNPJ 39.843.828/0001-47</p><p>Founder AI é um produto Wiser Corporate. Claude é marca da Anthropic e exige plano pago, contratado à parte.</p><p>Não há garantia de resultado financeiro. O resultado depende da sua execução.</p></footer>
 <script>
 window.PAGE={
   video:'',   /* URL do mp4 da VSL */
   embed:'',   /* ou o código do player (Vturb, Panda) */
-  pagina:90, /* segundos de vídeo até a página completa aparecer [AJUSTAR] */
-  reveal:0,   /* segundos de vídeo até o botão aparecer; 0 = já visível */
+  pitch:250,   /* segundo do vídeo ASSISTIDO em que destrava tudo: botão, página e rodapé (preço perto de 4:10 no roteiro) [AJUSTAR depois da edição] */
+  semVideo:90, /* só enquanto não há vídeo: segundos de relógio até a página completa; o botão já aparece */
   links:{fai:'https://pay.cakto.com.br/jft6jht_1458979',ceo:'https://pay.cakto.com.br/ujmvd47_1460022',cons:'https://pay.cakto.com.br/x6omphb_1460028',ceo_nao:'conselho-downsell.html',fim:'https://chave.founderai.com.br'}
 };
+/* com vídeo, a página nasce travada: só título e vídeo. Quem destrava é o vsl.js */
+if(PAGE.video||PAGE.embed)document.documentElement.classList.add('vsl-bloqueada');
 </script>
 <script src="vsl.js" defer></script>
 <script>window.MESA=[{"tema": "Subir o preço da oferta?", "votos": [1, 1, 0, 1, 1, 1, 0, 1, 1], "rec": "Subir, mas testar com metade do tráfego primeiro.", "porque": "Ceres e Plutus veem margem. Hermes e Atlas pedem cuidado com quem já está em conversa."}, {"tema": "Investir mais em anúncio este mês?", "votos": [1, 0, 1, 1, 0, 0, 1, 1, 0], "rec": "Subir aos poucos, só no criativo que já vende.", "porque": "Íris e Hermes querem escala. Plutus e Fênix pedem o custo por venda abaixo do limite."}, {"tema": "Lançar um segundo produto?", "votos": [0, 1, 1, 0, 1, 0, 0, 1, 0], "rec": "Ainda não. Primeiro deixar o primeiro rodando sozinho.", "porque": "Dédalo e Ceres gostam da ideia. Atena, Atlas e Fênix pedem foco."}];</script>
