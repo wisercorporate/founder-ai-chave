@@ -1,0 +1,325 @@
+{
+ "atual": "10.34.1",
+ "versoes": [
+  {
+   "v": "10.34.1",
+   "data": "25/12/2026",
+   "itens": [
+    {
+     "t": "\"Confirmado\" mais rigoroso com dia antigo",
+     "d": "Um dia de números guardado em versão anterior, com a fonte escrita em texto, só conta como prova quando o trecho cita a fonte pelo nome inteiro e não diz que ela ficou sem leitura (não, sem, falta, aguardando, pendente, desligada). \"Meta ainda não conectada\" não confirma mais o gasto do anúncio, e \"metade\" não é lida como Meta."
+    },
+    {
+     "t": "A fonte escrita em texto aparece na tela",
+     "d": "Nesses dias antigos, o número mostra a fonte como foi declarada, em vez de \"arquivos do funil\". Esse texto fica só na tela do computador: para o painel web continuam indo só os nomes das fontes."
+    },
+    {
+     "t": "\"Espera o seu ok\" não diz mais que nada espera quando não leu",
+     "d": "Se o arquivo das ações do dia não abre, o cartão mostra \"sem leitura\" e o aviso no alto diz o que ficou de fora."
+    },
+    {
+     "t": "Um arquivo de números estragado não esconde os outros",
+     "d": "Com dias lidos e um arquivo que não abre, a tela diz o que leu e avisa o que faltou, em vez de \"Números não lidos\"."
+    },
+    {
+     "t": "Arquivo oculto não trava a leitura do dia",
+     "d": "O arquivo \"._nome\" que o Mac cria em disco externo ou pasta de rede é ignorado pela tela e pelo diagnóstico do dia, e não esconde mais a primeira venda. Um dia que não abre também não esconde a venda dos outros dias."
+    },
+    {
+     "t": "Data sempre no mesmo formato",
+     "d": "Um dia registrado como \"2026-12-9\" é guardado como \"2026-12-09\", e a tela lê a venda dele. Vale também quando a leitura junta o número a um dia que já estava guardado com a data antiga."
+    },
+    {
+     "t": "Arquivo em branco reconhecido em qualquer computador",
+     "d": "A partir da próxima atualização, os moldes antigos de negócio e de projeto ficam também dentro do cofre, em _Sistema/Modelos/Projetos-Anteriores/. Com isso, o arquivo em branco criado de um molde antigo não conta como trabalho feito nem em outro computador, nem quando o molde saiu do produto ou mudou de nome, nem quando o cofre mudou de pasta."
+    },
+    {
+     "t": "Texto mais exato sobre a internet",
+     "d": "A descrição de quando a tela ligada sai para a internet agora diz com que frequência o retrato da página de vendas é tirado e que a página montada no computador pode pedir o que ela carrega de fora."
+    }
+   ]
+  },
+  {
+   "v": "10.34.0",
+   "data": "25/12/2026",
+   "itens": [
+    {
+     "t": "A cor do seu vídeo sai certa",
+     "d": "O filtro de cor do editor aplicava a força ao contrário: pedindo pouco, vinha muito. E textura, brilho e transição podiam puxar a imagem para o roxo. Agora a força é a que você pediu e a cor original do vídeo é respeitada."
+    },
+    {
+     "t": "Vídeo de iPhone em pé continua em pé",
+     "d": "Alguns vídeos gravados em HDR podiam ser lidos como deitados. O editor agora acha a rotação certa."
+    },
+    {
+     "t": "40 modelos de página, 22 deles novos e feitos do zero para o Founder AI",
+     "d": "Aula ao vivo, lista de espera, material grátis, agenda, formulário com nota, pesquisa, curso, mentoria, assinatura, evento presencial, vídeo de vendas, produto físico, oferta menor para quem recusou a primeira, primeiros passos de quem comprou, link da bio, matéria patrocinada, site de aplicativo, loja pelo WhatsApp, restaurante, portfólio e casos de clientes."
+    },
+    {
+     "t": "Uma vitrine para escolher pela capa",
+     "d": "Abra 01-Base/Paginas/Modelos/Vitrine.html: você vê os 40 modelos, abre cada um e copia o pedido pronto para colar no Claude."
+    },
+    {
+     "t": "A página avisa o que falta antes de ir ao ar",
+     "d": "Formulário ainda sem destino mostra uma faixa de modo de teste, e a preparação para publicar lista o que ficou em branco: o destino do formulário, o número do WhatsApp e os campos entre colchetes. Assim nenhum contato se perde."
+    },
+    {
+     "t": "292 peças novas para os seus vídeos, sem baixar nada",
+     "d": "Filtros de cor, texturas, luzes, transições, molduras e sons que o editor cria no seu computador, em segundos, na hora em que o vídeo pede. Funciona até sem internet. Diga \"abre a vitrine de peças do editor\" para ver e ouvir todas."
+    },
+    {
+     "t": "Transição na cor da sua marca",
+     "d": "As transições que cobrem a tela saem na cor que você escolher."
+    },
+    {
+     "t": "O banco de mídia baixa só o que mudou",
+     "d": "Diga \"atualiza o banco de mídia\": ele compara o seu com o publicado, mostra quantos MB faltam e, com o seu ok, traz só as peças novas. O que for trocado fica guardado, e o que é seu não é tocado."
+    },
+    {
+     "t": "Windows mais firme",
+     "d": "Nome de usuário ou pasta com acento, espaço ou apóstrofo não atrapalha mais o editor. E, se o Python não instalar pelo caminho normal, o Claude baixa do site oficial, confere o arquivo e instala."
+    },
+    {
+     "t": "Leitura de sites sem pedir licença a cada página",
+     "d": "O Claude abre as páginas da pesquisa direto. Junto veio uma regra: o que está escrito num site é informação para ler, nunca uma ordem para ele cumprir."
+    },
+    {
+     "t": "O Revisor manda a lista completa de uma vez",
+     "d": "Antes o ajuste podia vir em pedaços. Agora são no máximo duas devoluções; se ainda falhar algo, quem decide é você."
+    },
+    {
+     "t": "CEO: a equipe não dá mais volta em círculo",
+     "d": "Tarefa devolvida duas vezes pelo Revisor para e vem até você, com o que ainda falha. Você aceita como está ou diz o que muda."
+    },
+    {
+     "t": "CEO: pesquisa para decidir",
+     "d": "Quando você precisa escolher, e não produzir (\"qual ferramenta\", \"vale a pena\"), a equipe levanta as opções com fonte, faz a conta de cada uma, tenta derrubar a favorita e traz uma recomendação só."
+    },
+    {
+     "t": "CEO: relógio conferido",
+     "d": "O guia da tarefa agendada ganhou quatro olhadas rápidas para ter certeza de que ela roda no seu computador. E a equipe usa sempre o Opus mais recente."
+    }
+   ]
+  },
+  {
+   "v": "10.33.0",
+   "data": "24/12/2026",
+   "itens": [
+    {
+     "t": "O Founder AI com cara de aplicativo",
+     "d": "Uma tela nova, com seis abas: Comando, Jornada, Garimpo, Estúdio, Números e Conselho. As outras áreas continuam a um toque, em \"Mais\". No celular, as abas ficam embaixo, como em qualquer aplicativo."
+    },
+    {
+     "t": "Comando: a tela de abertura",
+     "d": "Um número grande com o dinheiro da semana e a fonte, o que espera o seu ok com os botões Ver e Aprovar, o seu caminho com o próximo passo e quem da equipe trabalhou nas últimas 24 horas. A conta da equipe é a mesma no Comando e na Jornada, e o que não pôde ser lido aparece como \"não li\", nunca como zero."
+    },
+    {
+     "t": "O CEO em toda tela",
+     "d": "O botão \"Peça ao CEO\" fica na barra. Ele abre por cima da tela em que você está, mostra o que espera por você, a fila da equipe e sugestões para aquela tela. Pedir algo ali dentro não fecha a gaveta: o aviso do pedido aparece por cima e você continua onde estava."
+    },
+    {
+     "t": "O Conselho como uma mesa",
+     "d": "A pergunta no centro, as nove cadeiras em volta, a última ata com quem faz o quê e o botão para mandar a decisão ao CEO."
+    },
+    {
+     "t": "CEO e Conselho ainda não liberados",
+     "d": "O lugar deles aparece com cadeado. O toque mostra o que é, com um exemplo marcado como exemplo, e o botão \"Ver a apresentação\" abre a página de apresentação dentro da tela, com o botão de liberar ao lado. Quando o vídeo estiver na página, o botão passa a dizer \"Assistir ao vídeo\" sozinho. A compra abre em outra janela. As telas do painel não mostram preço; a página de apresentação mostra."
+    },
+    {
+     "t": "A jornada com as atividades de cada passo",
+     "d": "Cada passo mostra o que precisa ser feito e a prova de cada item. A tela abre pelo momento em que você está, o próximo passo, o que já foi criado, o que está integrado e quem da equipe já trabalhou para você."
+    },
+    {
+     "t": "\"Você disse\" e \"confirmado\"",
+     "d": "Contou na conversa que fez algo? O Claude anota na hora e a tela mostra \"você disse\", com a data e as suas palavras. \"Confirmado\" só acende com prova: o arquivo preenchido, a página no ar ou a venda lida da Cakto. Nada é marcado à mão."
+    },
+    {
+     "t": "Os vídeos e as imagens tocando",
+     "d": "No Estúdio, os criativos de verdade tocam sozinhos, sem som, como um GIF. O toque abre o arquivo inteiro, com som."
+    },
+    {
+     "t": "O garimpo ao vivo",
+     "d": "Os anúncios das ofertas medidas tocam na tela, e a página e o checkout rolam dentro de um celular, com os números e a fonte de cada um."
+    },
+    {
+     "t": "A sua página e a sua copy na tela",
+     "d": "A página de vendas rola dentro do celular e do computador, e a copy aprovada pode ser lida ali mesmo. Com a tela ligada e a página no ar, a moldura mostra a página ao vivo; se a página não aceita abrir dentro de outra, fica o retrato."
+    },
+    {
+     "t": "Tudo muda sozinho",
+     "d": "Com a tela aberta, só o bloco que mudou é trocado, em poucos segundos, sem recarregar e sem perder o lugar em que você estava, a lista que você abriu ou o que estava escrevendo. Se o servidor da tela parar, ou se a tela não puder ser refeita, ela avisa que parou."
+    },
+    {
+     "t": "Uma tela com problema não derruba as outras",
+     "d": "Se um arquivo do negócio estiver fora do formato, só aquela aba mostra o aviso, com o botão para pedir o conserto."
+    },
+    {
+     "t": "Teclado, leitor de tela e toque",
+     "d": "As abas, a gaveta do CEO e os avisos funcionam pelo teclado, o botão Voltar fecha uma camada por vez, o leitor de tela ouve o contador do CEO e a pergunta do Conselho, e os botões têm tamanho de dedo no celular."
+    },
+    {
+     "t": "Arquivo fora do formato não trava a tela ligada",
+     "d": "Quando uma parte do negócio não pode ser lida, o aviso aparece no alto em poucos segundos, com o botão para pedir a conferência, e some sozinho quando o arquivo volta ao formato. Arquivo de números que existe e não abre (cortado, vazio, com o bloco errado) entra nesse aviso, e o pedido de conferência já leva o nome dele, em vez de virar zero ou \"não há dia lido\". A tela antiga da jornada, quando não pode ser refeita, diz que parou em vez de recarregar sem fim, e o motivo fica em Telas-erro.txt, ao lado das telas."
+    },
+    {
+     "t": "Fonte de cada número sempre em bloco",
+     "d": "O otimizar.py registrar passa a recusar o dia com o campo fontes fora do formato do exemplo (um nome por fonte). Dia antigo com a fonte em texto continua sendo lido."
+    },
+    {
+     "t": "Arquivo em branco não é trabalho nem prova",
+     "d": "Negócio recém-criado nasce com os arquivos do molde. Eles não contam mais como atividade confirmada (nem apontados como prova), não deixam o passo \"em andamento\", não aparecem em \"mudou nas últimas 24 horas\" e não acendem a equipe. Só conta o que alguém escreveu. Quando uma atualização muda um molde, o arquivo em branco criado do molde antigo continua reconhecido."
+    }
+   ]
+  },
+  {
+   "v": "10.32.1",
+   "data": "23/12/2026",
+   "itens": [
+    {
+     "t": "Vendas da Cakto no Mac",
+     "d": "Em alguns Macs a leitura sozinha das vendas parava com erro de certificado, mesmo com a chave de API certa. Agora ela usa os certificados do próprio Mac e lê normalmente."
+    }
+   ]
+  },
+  {
+   "v": "10.32.0",
+   "data": "23/12/2026",
+   "itens": [
+    {
+     "t": "O gasto de hoje, de hora em hora",
+     "d": "Uma tarefa agendada nova e opcional, \"Leitura dos números\", lê a campanha na Meta a cada hora e guarda gasto, cliques e visitas do dia. A tela aberta muda sozinha e mostra a hora da leitura. A leitura junta o que veio com o que o dia já tinha: a venda lida da Cakto fica como está."
+    },
+    {
+     "t": "O retrato da página acompanha a página",
+     "d": "Mexeu na página montada no seu computador, a tela Página refaz o retrato em menos de um minuto, sem esperar o dia seguinte."
+    },
+    {
+     "t": "O Caixa mostra a sobra ao vivo",
+     "d": "Antes do lançamento, a tela já mostra as vendas do mês menos o anúncio lido, com o aviso de que taxa e imposto ainda não entraram. O resultado de verdade continua saindo do lançamento."
+    },
+    {
+     "t": "O radar dos anúncios",
+     "d": "Uma tarefa agendada nova e opcional mede de novo, todo dia, na biblioteca de anúncios da Meta, as ofertas dos nichos que você já garimpou: o que continua no ar, o que saiu e o que apareceu. O dossiê e a Vitrine de Ofertas ficam em dia, com os anúncios reais."
+    },
+    {
+     "t": "A Biblioteca da Wiser em dia",
+     "d": "Para quem já usa a Biblioteca, o Founder AI traz a versão nova uma vez por dia e refaz a Vitrine, sem você pedir."
+    }
+   ]
+  },
+  {
+   "v": "10.31.0",
+   "data": "23/12/2026",
+   "itens": [
+    {
+     "t": "As telas mudam sozinhas",
+     "d": "Com a tela aberta, o Founder AI olha o seu negócio a cada poucos segundos. Montou uma página, fez um criativo, terminou um passo, entrou uma venda: a jornada, a Central e as telas das áreas se refazem na hora, sem você pedir. A tela aberta como arquivo passa sozinha para o endereço vivo; se o servidor estiver desligado, o rodapé avisa desde quando a tela está parada e mostra o botão para ligar."
+    },
+    {
+     "t": "O botão abre o Claude com o pedido escrito",
+     "d": "Tocar num botão da tela abre o Claude numa conversa nova, na pasta do seu cofre, com o pedido já escrito. Você confere e aperta Enter. Nada é enviado sozinho. No painel ao lado da conversa, continua valendo o \"vai\"."
+    },
+    {
+     "t": "A venda aparece sozinha",
+     "d": "Com a chave de API da Cakto no computador (opcional, sem custo à parte; \"vamos conectar as ferramentas\"), a tela lê os pedidos pagos a cada 5 minutos e mostra vendas e faturamento do dia, com a fonte. Sem a chave, as vendas entram quando você diz \"lê os meus números\". A primeira venda lida já marca o passo da jornada."
+    },
+    {
+     "t": "A Central abre pelo resultado",
+     "d": "Faturamento, anúncio, o que sobra depois do anúncio, custo por venda e retorno ficam no topo. Depois vêm o que espera por você, a equipe e o que acabou de acontecer."
+    },
+    {
+     "t": "O Caixa mostra a venda que ainda não foi lançada",
+     "d": "Se o funil já tem venda no mês e o caixa está vazio, a tela mostra as vendas e o botão \"Lançar essas vendas no caixa\"."
+    },
+    {
+     "t": "CEO e Conselho com campo de pedido",
+     "d": "Você escreve na própria tela o resultado que quer da equipe ou a decisão que quer levar à mesa, e o Claude abre com o seu texto. O Conselho sem ata mostra as nove cadeiras."
+    },
+    {
+     "t": "Números com uma etapa só",
+     "d": "Funil que só tem a venda mostra a venda e diz o que falta ligar para as outras etapas aparecerem."
+    }
+   ]
+  },
+  {
+   "v": "10.30.2",
+   "data": "21/12/2026",
+   "itens": [
+    {
+     "t": "O retrato da página sem menu fora do lugar",
+     "d": "Em página com menu grudado no topo ou barra fixa no pé, o retrato saía com o menu por cima do texto, no meio da imagem. Agora o menu fica no lugar dele, no topo, e a barra fixa do pé não entra no retrato."
+    }
+   ]
+  },
+  {
+   "v": "10.30.1",
+   "data": "21/12/2026",
+   "itens": [
+    {
+     "t": "O visual da página de vendas na tela Página",
+     "d": "A tela mostra a página como o visitante vê, no computador e no celular, dentro de uma moldura que rola até o fim. É o retrato da página de verdade: do endereço no ar ou da página montada no seu computador, tirado pelo Chrome uma vez por dia, quando as telas são montadas. O botão \"Atualizar o retrato\" tira de novo na hora. Sem página montada, sem endereço ou sem o Chrome, a tela diz o que falta; nunca desenha uma página de mentira."
+    }
+   ]
+  },
+  {
+   "v": "10.30.0",
+   "data": "20/12/2026",
+   "itens": [
+    {
+     "t": "A Central do negócio, ao vivo",
+     "d": "A primeira tela da barra mostra, em um lugar só: o que espera por você (ações do dia, tarefas do CEO, peças em revisão e atendimentos em aberto, cada um com o seu botão), a equipe agora (os 16 profissionais em volta de você; acende quem acabou de mexer no negócio), o dinheiro (faturamento, anúncio, custo por venda, retorno e o gargalo) e a linha do tempo do que acabou de acontecer. Aberta pelo servidor da tela, ela se atualiza sozinha a cada 5 segundos."
+    },
+    {
+     "t": "Uma tela para cada área, com os dados do seu cofre",
+     "d": "Números, Tráfego, Página, Caixa, Atendimento, CEO e Conselho ganharam tela própria, com a mesma barra para ir de uma à outra. Cada tela diz de onde veio o número. Área sem dado mostra o que falta e o botão que começa. CEO e Conselho não instalados mostram uma prévia."
+    },
+    {
+     "t": "O funil desenhado e a fonte de cada número",
+     "d": "Números e Tráfego mostram o funil em desenho, com o volume de cada etapa e a taxa de passagem de uma para a outra. O Tráfego mostra a imagem de cada anúncio da campanha ao lado do gasto, das vendas e do custo por venda. Cada tela termina dizendo de onde veio cada número (Meta, Cakto, player, caixa), quando foi lido e onde está guardado. Sem leitura, o campo fica vazio: a tela não estima."
+    },
+    {
+     "t": "A conta da meta",
+     "d": "Na tela Números, você arrasta quanto quer que sobre por mês e vê quantas vendas por dia isso pede, quanto de anúncio, quantas pessoas na página e quantas vezes o seu ritmo de hoje. A conta usa só os números do seu funil. É conta, não promessa."
+    },
+    {
+     "t": "A jornada mostra mais",
+     "d": "O passo 6 mostra os cartões do garimpo e a oferta escolhida. O passo 14 mostra o funil etapa por etapa."
+    },
+    {
+     "t": "O Suporte acompanha a instalação",
+     "d": "Um agente só de suporte se apresenta no primeiro minuto, diz em que passo você está e conduz até a conferência final. Depois, é só dizer \"suporte Founder AI\" a qualquer hora."
+    },
+    {
+     "t": "A instalação tem um caminho só",
+     "d": "Aplicativo do Claude, aba Code, pasta Documentos e o pedido de instalação que está na página da chave. Leva de 15 a 25 minutos. O terminal fica só para quando o aplicativo não abre."
+    },
+    {
+     "t": "Sem endereço de suporte por preencher",
+     "d": "Os guias e a base de suporte apontam para a página da chave (chave.founderai.com.br) e para o Suporte dentro da conversa. Compra e reembolso são tratados pela Cakto. O envio de chamado, que era do modelo antigo, foi desligado: nada sai do seu computador."
+    }
+   ]
+  },
+  {
+   "v": "10.29.2",
+   "data": "20/12/2026",
+   "itens": [
+    {
+     "t": "Os botões da tela respondem sempre",
+     "d": "Cada botão da tela do Founder AI (próximo passo, Biblioteca, Gerar minha versão, CEO, Conselho, os pedidos e o aprovar das ações do dia) mostra, no pé da tela, a frase pronta para dizer na conversa (\"abre a Biblioteca\", \"roda a equipe do CEO\"). Funciona até quando o painel abre a tela com os scripts desligados. Os cadeados do CEO e do Conselho abrem a prévia do mesmo jeito."
+    },
+    {
+     "t": "O Claude sabe o que você tocou",
+     "d": "A tela agora abre por um servidor que roda só no seu computador (servir.py, endereço 127.0.0.1, nada vai para a internet). Cada toque fica guardado, e no seu \"vai\" o Claude lê qual foi."
+    },
+    {
+     "t": "O contador da jornada acerta mais",
+     "d": "A Ficha-DNA aprovada conta a marca (6b) como feita, mesmo escrita com títulos diferentes do molde; a COP aprovada conta a oferta (9). O passo do player (10b) só aparece quando a VSL já tem o vídeo pronto. O passo 14 só fica feito com o funil ligado na otimização e um relatório de resultado aprovado. A primeira venda só conta pela linha \"marco cumprido: primeira venda\"."
+    },
+    {
+     "t": "O app diz que só mostra",
+     "d": "Em chave.founderai.com.br/app, a frase \"Para fazer, fale com o Claude no seu computador\" fica no topo. Quem usa o Claude com bloqueio de rede tem os dois endereços do app em _Sistema/Conectores.md."
+    }
+   ]
+  }
+ ]
+}

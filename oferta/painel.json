@@ -1,0 +1,8 @@
+{
+  "_nota": "Lido pelo painel do Founder AI. Troque para true quando o video de vendas estiver na pagina: o botao do painel passa de 'Ver a apresentacao' para 'Assistir ao video'.",
+  "video": {
+    "ceo": false,
+    "conselho-upsell": false,
+    "conselho-downsell": false
+  }
+}

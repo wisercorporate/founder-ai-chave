@@ -140,6 +140,12 @@ nav.abas .nome{display:none}
 .fase .cab b{font-size:15px}
 .passo{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:7px 0;font-size:14px;color:var(--ink2);text-align:left}
 button.acao{width:100%;text-align:left;color:inherit}button.acao:active,button.passo:active{opacity:.7}
+.nov-ver{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px;font-size:17px;font-weight:650;letter-spacing:-.01em}.nov-ver small{font-weight:400;font-size:13px;color:var(--ink2)}
+.nov-l{margin:10px 0 0;padding:0;list-style:none}.nov-l li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14.5px;font-weight:600;line-height:1.35}.nov-l li svg.i{color:var(--mint);flex:none;width:16px;height:16px;margin-top:2px}
+.nov-mais{margin:8px 0 0;color:var(--ink2);font-size:13px}.card .prox.nov-b{margin-top:14px}.nov-abre{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:8px;color:var(--mint);font-weight:600;font-size:14px}
+#d-nov{max-height:min(86vh,760px);overflow:hidden;width:min(560px,calc(100vw - 32px))}#d-nov[open]{display:flex;flex-direction:column}#d-nov h2{flex:none}#d-nov-c{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding-right:4px}#d-nov .bloco{padding:14px 0;border-top:1px solid var(--line)}#d-nov .bloco:first-child{border-top:0;padding-top:0}
+#d-nov .cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}#d-nov .cab b{font-size:16px}#d-nov .cab .mono{color:var(--ink2);font-size:12px}
+#d-nov .it{margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--ink2)}#d-nov .it b{display:block;color:var(--ink);font-weight:600}#d-nov .linha2{flex:none;margin-top:14px}
 .pedido{margin:0 0 14px;padding:14px 16px;border:1px dashed var(--line2);border-radius:14px;font-size:16px;font-weight:600;line-height:1.4}
 .ped-nota{margin:0 0 14px;color:var(--ink2);font-size:14px;line-height:1.45}.ped-ok{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--mint);font-size:13px;font-weight:600;min-height:18px}
 #d-ped .prox{margin-bottom:10px}#d-ped .linha2{margin-bottom:10px}#d-ped>.linha2{margin-bottom:0}
@@ -215,6 +221,7 @@ dialog ol li::marker{color:var(--mint);font-weight:600}
   main{padding:26px 28px calc(96px + var(--sab))}
   .tela.ativa{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
   .larga{grid-column:1/-1}
+  .card.duas{grid-row:span 2}
   .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
   .kpis.dois{grid-template-columns:repeat(3,minmax(0,1fr))}
   .card{padding:22px}
@@ -280,19 +287,20 @@ dialog ol li::marker{color:var(--mint);font-weight:600}
 <dialog id="d-neg" aria-labelledby="d-neg-t"><h2 id="d-neg-t">Seus negócios</h2><div id="d-neg-l"></div><button class="linha2" type="button" data-fecha style="margin-top:14px">Fechar</button></dialog>
 <dialog id="d-ped" aria-labelledby="d-ped-t"><h2 id="d-ped-t"></h2><p class="ped-nota" id="d-ped-n"></p><p class="pedido" id="d-ped-f"></p><p class="ped-ok" id="d-ped-ok" role="status"></p><div id="d-ped-b"></div><button class="linha2" type="button" data-fecha>Fechar</button></dialog>
 <dialog id="d-pasta" aria-labelledby="d-pasta-t"><h2 id="d-pasta-t">Pasta do Founder AI</h2><p class="ped-nota">Cole o caminho completo da pasta Founder-AI neste computador. Com ele, o botão já abre o Claude dentro da pasta certa. Fica guardado só neste aparelho.</p><input id="pasta-in" type="text" autocomplete="off" spellcheck="false" placeholder="/Users/voce/Documents/Founder-AI" aria-label="Caminho da pasta"><button class="prox" type="button" id="b-pasta-ok" style="margin-bottom:10px">Guardar</button><button class="linha2" type="button" data-fecha>Fechar</button></dialog>
+<dialog id="d-nov" aria-labelledby="d-nov-t"><h2 id="d-nov-t">O que mudou</h2><div id="d-nov-c"></div><button class="linha2" type="button" data-fecha>Fechar</button></dialog>
 <dialog id="d-inst" aria-labelledby="d-inst-t"><h2 id="d-inst-t">Instalar o app</h2><div id="d-inst-c"></div><button class="linha2" type="button" data-fecha>Entendi</button></dialog>
 
 <script>
 (function(){
 "use strict";
 var SERVIDOR="https://bqmclkskfylqtviecfdn.supabase.co/functions/v1/painel";
-var LS={sessao:"fai-app-sessao",dados:"fai-app-dados",neg:"fai-app-negocio",aba:"fai-app-aba",tema:"fai-tema",pasta:"fai-app-pasta"};
+var LS={sessao:"fai-app-sessao",dados:"fai-app-dados",neg:"fai-app-negocio",aba:"fai-app-aba",tema:"fai-tema",pasta:"fai-app-pasta",nov:"fai-app-novidades"};
 var ICO={
  hoje:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
  jornada:'<circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7.2 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6.8"/>',
  numeros:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
  conta:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
- ok:'<path d="M20 6 9 17l-5-5"/>', seta:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ ok:'<path d="M20 6 9 17l-5-5"/>', novo:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/>', seta:'<path d="M5 12h14M13 6l6 6-6 6"/>',
  giro:'<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/>',
  baixo:'<path d="m6 9 6 6 6-6"/>', pessoa:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  bandeira:'<path d="M4 22V4a1 1 0 0 1 1-1h13l-3 5 3 5H4"/>', raio:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
@@ -310,7 +318,7 @@ var ICO={
 var COMPRA={ceo:"https://pay.cakto.com.br/ujmvd47_1460022?utm_source=founder-ai&utm_medium=app&utm_campaign=ceo-ai",
             conselho:"https://pay.cakto.com.br/x6omphb_1460028?utm_source=founder-ai&utm_medium=app&utm_campaign=conselho-ai"};
 var ABAS=[["hoje","Hoje"],["jornada","Jornada"],["numeros","Números"],["conta","Conta"]];
-var estado={dados:null,neg:null,aba:"hoje",periodo:"d7",instalar:null};
+var estado={dados:null,neg:null,aba:"hoje",periodo:"d7",instalar:null,nov:ler(LS.nov)};
 
 function $(s,r){return (r||document).querySelector(s)}
 function ico(n,c){return '<svg class="i'+(c?" "+c:"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICO[n]||"")+'</svg>'}
@@ -368,6 +376,7 @@ function telaHoje(n){
     '<button class="prox" type="button" data-pedido="'+e(String(p.verbo||"").toLowerCase())+'" data-titulo="'+e(p.titulo)+'">'+e(p.verbo)+ico("seta")+'</button>'+
     '<div class="diga">'+ico("conversa")+'<span>O botão leva o pedido <b>“'+e(String(p.verbo||"").toLowerCase())+'”</b> pronto para o Claude, no computador. O trabalho acontece lá. Aqui você acompanha.</span></div>'+
     '<div class="arq">'+ico("arquivo")+'<span class="p">'+e(p.arquivo)+'</span>'+selo(est[0],est[1])+'</div></section>';
+  h+=cartaoNovidades(r);
   var ac=r.acoes||[];
   h+='<section class="card">'+rot("raio",ac.length?("Hoje · "+ac.length+(ac.length===1?" ação espera":" ações esperam")+" seu toque"):"Ações do dia");
   if(ac.length){ac.forEach(function(a,k){h+='<button class="acao" type="button" data-pedido="quais são as ações do dia" data-titulo="'+e(a.titulo)+'"><span class="k">'+(k+1)+'</span><div>'+e(a.titulo)+'<small>'+e(a.etapa)+'</small></div>'+selo("espera","l")+'</button>'});
@@ -447,6 +456,7 @@ function telaConta(n){
   var h='<section class="card">'+rot("conta","Sua conta")+
     '<div class="opcao">'+ico("chave")+'<span class="tx">'+e(d.nome||"Founder")+'<small>'+e((s.chave||"").slice(0,9))+'·····-····· · '+e(s.email||"")+'</small></span></div>'+
     '<button class="opcao" type="button" id="b-inst">'+ico("celular")+'<span class="tx">Instalar o app<small>Fica na tela inicial, como um aplicativo</small></span>'+ico("seta","fim")+'</button>'+
+    (estado.nov?'<button class="opcao" type="button" data-nov>'+ico("novo")+'<span class="tx">Novidades<small>Versão atual do Founder AI: '+e(estado.nov.atual)+'</small></span>'+ico("seta","fim")+'</button>':'')+
     (noCelular()?'':'<button class="opcao" type="button" id="b-pasta">'+ico("arquivo")+'<span class="tx">Pasta do Founder AI<small>'+e(lerPasta()||"Opcional: o botão abre o Claude já na pasta")+'</small></span>'+ico("seta","fim")+'</button>')+
     '<button class="opcao" type="button" id="b-tema">'+ico(claro?"lua":"sol")+'<span class="tx">Tema '+(claro?"escuro":"claro")+'<small>Hoje: '+(claro?"claro":"escuro")+'</small></span></button>'+
     '<button class="opcao" type="button" id="b-sair">'+ico("sair")+'<span class="tx">Sair<small>Tira a chave deste aparelho</small></span></button></section>';
@@ -487,6 +497,43 @@ function abrirPedido(frase,titulo){
   }
   if(!d.open)d.showModal();
   copiar(frase).then(avisoCopia)
+}
+
+/* ---------- novidades de cada versão ---------- */
+function base(v){return String(v||"").split("+")[0].trim()}
+function cmpVer(a,b){var x=base(a).split("."),y=base(b).split(".");for(var k=0;k<Math.max(x.length,y.length);k++){var d=(parseInt(x[k],10)||0)-(parseInt(y[k],10)||0);if(d)return d<0?-1:1}return 0}
+function novas(minha){var n=estado.nov;if(!n||!n.versoes)return [];return minha?n.versoes.filter(function(v){return cmpVer(v.v,minha)>0}):[]}
+function cartaoNovidades(r){
+  var n=estado.nov;if(!n||!n.atual||!(n.versoes||[]).length)return "";
+  var minha=base(r.versao),atras=minha&&cmpVer(minha,n.atual)<0,ult=n.versoes[0];
+  if(!atras){
+    return '<section class="card">'+rot("novo","Novidades",selo(minha?"em dia":"versão "+n.atual,"v"))+
+      '<p class="nov-ver">'+(minha?"Você está na versão mais nova":"Versão atual do Founder AI")+'<small>'+e(n.atual)+(ult.data?" · "+e(ult.data):"")+'</small></p>'+
+      '<ul class="nov-l">'+ult.itens.slice(0,2).map(function(i){return '<li>'+ico("ok")+'<span>'+e(i.t||i.d)+'</span></li>'}).join("")+'</ul>'+
+      '<button class="nov-abre" type="button" data-nov>Ver o que mudou'+ico("seta")+'</button></section>'}
+  var l=novas(minha),itens=[];l.forEach(function(v){v.itens.forEach(function(i){itens.push(i.t||i.d)})});
+  var resto=itens.length-3;
+  return '<section class="card luz duas">'+rot("novo","Novidades",selo(l.length===1?"1 versão nova":l.length+" versões novas","l"))+
+    '<p class="nov-ver">Há uma versão nova para você<small>Você está na '+e(minha)+' · a atual é a '+e(n.atual)+'</small></p>'+
+    '<ul class="nov-l">'+itens.slice(0,3).map(function(x){return '<li>'+ico("ok")+'<span>'+e(x)+'</span></li>'}).join("")+'</ul>'+
+    (resto>0?'<p class="nov-mais">e mais '+resto+(resto===1?" novidade":" novidades")+'</p>':'')+
+    '<button class="prox nov-b" type="button" data-pedido="atualiza o Founder AI" data-titulo="Atualizar o Founder AI">Atualizar agora'+ico("seta")+'</button>'+
+    '<button class="nov-abre" type="button" data-nov>Ver tudo o que mudou'+ico("seta")+'</button></section>'
+}
+function abrirNovidades(){
+  var n=estado.nov;if(!n)return;
+  var at=negocioAtual(),minha=at?base(at.resumo.versao):"",l=novas(minha);
+  var lista=l.length?l:n.versoes.slice(0,4);
+  $("#d-nov-t").textContent=l.length?"O que você ganha ao atualizar":"O que mudou";
+  $("#d-nov-c").innerHTML=lista.map(function(v){
+    return '<div class="bloco"><div class="cab"><b>Versão '+e(v.v)+'</b><span class="mono">'+e(v.data)+'</span>'+(minha&&cmpVer(v.v,minha)===0?selo("a sua","v"):"")+'</div>'+
+      v.itens.map(function(i){return '<p class="it">'+(i.t?'<b>'+e(i.t)+'</b>':'')+e(i.d)+'</p>'}).join("")+'</div>'}).join("");
+  $("#d-nov").showModal();$("#d-nov-c").scrollTop=0
+}
+function buscarNovidades(){
+  return fetch("novidades.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(d&&d.atual&&d.versoes){var mudou=!estado.nov||estado.nov.atual!==d.atual;estado.nov=d;gravar(LS.nov,d);if(mudou&&estado.dados&&!$("#app").classList.contains("oculto"))desenhar()}
+  }).catch(function(){})
 }
 
 function telaVazia(){
@@ -535,12 +582,13 @@ $("#troca").addEventListener("click",function(){
   $("#d-neg-l").innerHTML=l.map(function(x){var r=x.resumo||{},p=r.passo||{};return '<button class="neg-item" type="button" data-neg="'+e(x.negocio)+'"><span class="tx">'+e(x.negocio.replace(/-/g," "))+'<small>Passo '+e(p.n)+' · '+e(p.titulo)+' · '+e(ha(x.atualizado_em))+'</small></span>'+(at&&at.negocio===x.negocio?selo("aberto","v"):"")+'</button>'}).join("");
   $("#d-neg").showModal()});
 document.addEventListener("click",function(ev){
-  var t=ev.target.closest("[data-fecha],[data-neg],[data-per],[data-ir],[data-pedido],#b-tema,#b-sair,#b-inst,#b-de-novo,#b-ped-copia,#b-ped-envia,#b-pasta,#b-pasta-ok");if(!t)return;
+  var t=ev.target.closest("[data-fecha],[data-neg],[data-per],[data-ir],[data-pedido],[data-nov],#b-tema,#b-sair,#b-inst,#b-de-novo,#b-ped-copia,#b-ped-envia,#b-pasta,#b-pasta-ok");if(!t)return;
   if(t.hasAttribute("data-fecha"))t.closest("dialog").close();
   else if(t.dataset.neg){estado.neg=t.dataset.neg;gravar(LS.neg,estado.neg);$("#d-neg").close();desenhar()}
   else if(t.dataset.per){estado.periodo=t.dataset.per;desenhar()}
   else if(t.dataset.ir){mostrar(t.dataset.ir);window.scrollTo(0,0)}
   else if(t.dataset.pedido)abrirPedido(t.dataset.pedido,t.dataset.titulo);
+  else if(t.hasAttribute("data-nov"))abrirNovidades();
   else if(t.id==="b-ped-copia")copiar($("#d-ped").dataset.frase).then(avisoCopia);
   else if(t.id==="b-ped-envia"){navigator.share({text:$("#d-ped").dataset.frase}).catch(function(){})}
   else if(t.id==="b-pasta"){$("#pasta-in").value=lerPasta();$("#d-pasta").showModal()}
@@ -567,7 +615,8 @@ $("#form").addEventListener("submit",function(ev){
   }).catch(function(){b.disabled=false;b.textContent="Entrar";erro.textContent="Sem internet agora. Confira a conexão e tente de novo."})
 });
 window.addEventListener("beforeinstallprompt",function(ev){ev.preventDefault();estado.instalar=ev});
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&ler(LS.sessao)&&Date.now()-(estado.ultima||0)>60000){estado.ultima=Date.now();atualizar(true)}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&ler(LS.sessao)&&Date.now()-(estado.ultima||0)>60000){estado.ultima=Date.now();atualizar(true);buscarNovidades()}});
+buscarNovidades();
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});
 
 /* ---------- começo ---------- */
