@@ -39,7 +39,7 @@ function pronto(){
   if(!u)st.textContent=st.textContent.replace(ESCONDE,'');
   else $$('cakto-upsell-buttons').forEach(function(b){
    var a=document.createElement('a');a.className='pbtn';a.href=u;a.target='_blank';a.rel='noopener';a.textContent=T.botao;
-   a.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{content_name:T.link+'-painel'})}catch(e){}});
+   a.addEventListener('click',function(){try{fbq('trackCustom','CliqueComprar',{pagina:'painel',produto:T.link})}catch(e){}});
    var n=document.createElement('p');n.className='pnota';n.textContent='O pagamento abre em outra janela.';
    b.parentNode.insertBefore(a,b);b.parentNode.insertBefore(n,b.nextSibling)});
   if(T.fim)$$('.full .lead').forEach(function(p){if(/acabou de comprar/.test(p.textContent))p.textContent=T.fim});

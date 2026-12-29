@@ -29,9 +29,17 @@ else{let foi=false,iv;const abre=()=>{if(foi)return;foi=true;clearInterval(iv);t
 iv=setInterval(()=>{if(tempo()>=PITCH)abre()},500);
 addEventListener('message',e=>{const f=scr.querySelector('iframe');if(!f||e.source!==f.contentWindow)return;let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(d&&Number(d.currentTime)>=PITCH)abre()})}
 for(const a of document.querySelectorAll('.prev .tg a')){const v=a.dataset.ver;if((ver||'video')===v)a.classList.add('on')}
-const Q=new URLSearchParams(location.search);Q.delete('ver');const qs=Q.toString();
+/* origem da visita: guarda a última UTM por 30 dias, para quem sai e volta direto não chegar ao checkout sem origem */
+const Q=new URLSearchParams(location.search);Q.delete('ver');Q.delete('fechada');
+const OR='fai-origem',CHAVES=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid','gclid','ttclid'];
+try{if(CHAVES.slice(0,7).some(k=>Q.get(k))){const o={};for(const k of CHAVES)if(Q.get(k))o[k]=Q.get(k);localStorage.setItem(OR,JSON.stringify({t:Date.now(),o}))}
+else{const g=JSON.parse(localStorage.getItem(OR)||'null');if(g&&g.o&&Date.now()-g.t<2592e6)for(const k of CHAVES)if(g.o[k]&&!Q.get(k))Q.set(k,g.o[k])}}catch(e){}
+const qs=Q.toString();
+/* eventos próprios da página (não são eventos padrão da Meta, para não contar em dobro com a Cakto) */
+const PG=(location.pathname.split('/').pop()||'index').replace(/\.html$/,''),avisa=(n,d)=>{try{fbq('trackCustom',n,{pagina:PG,...d})}catch(e){}};
+if(temVideo){const M=[['VSL_Inicio',3],['VSL_Metade',PITCH/2],['VSL_Oferta',PITCH]].filter(m=>m[1]>0),iv2=setInterval(()=>{const t=tempo();while(M.length&&t>=M[0][1])avisa(M.shift()[0]);if(!M.length)clearInterval(iv2)},1000)}
 for(const a of document.querySelectorAll('[data-go]')){let u=(C.links||{})[a.dataset.go];if(!u)continue;if(qs)u+=(u.includes('?')?'&':'?')+qs;a.href=u;
-if(/cakto/.test(u))a.addEventListener('click',()=>{try{fbq('track','InitiateCheckout',{content_name:a.dataset.go})}catch(e){}})}
+if(/cakto/.test(u))a.addEventListener('click',()=>{/* o InitiateCheckout sai da própria Cakto quando o checkout abre */avisa('CliqueComprar',{produto:a.dataset.go})})}
 /* constelação */
 const st=$('#stars');if(st){let r=7,P=[],s='';const rnd=()=>(r=(r*9301+49297)%233280)/233280;
 for(let i=0;i<36;i++)P.push([((i%9)+.15+rnd()*.7)*111,(Math.floor(i/9)+.15+rnd()*.7)*150]);
