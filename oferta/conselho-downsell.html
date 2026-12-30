@@ -7,6 +7,14 @@
 <meta name="claude:search" content="Página curta de vídeo de vendas do Conselho AI, no formato VSL vertical: título em texto de luz, vídeo em pé com borda de luz que gira, maré animada e botão para ativar o som, cartões de vidro animados dos lados e botão de compra com parcela. Fundo escuro com aurora, constelação e piso em perspectiva em verde neon. Parte de um funil de 4 páginas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;650;700;750&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<link rel="preload" href="https://scripts.converteai.net/4fd95985-9ec1-41b2-a74e-dccdbb7581fb/players/6b351055e98f66fe1242863e/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+<link rel="preload" href="https://cdn.converteai.net/4fd95985-9ec1-41b2-a74e-dccdbb7581fb/6b3510333a1bd7e33d7e1aed/main.m3u8" as="fetch">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://license.vturb.com">
 <link rel="stylesheet" href="vsl.css">
 <link rel="stylesheet" href="pagina.css">
 <link rel="stylesheet" href="app.css">
@@ -63,8 +71,8 @@ cakto-upsell-reject::part(button){background:none;border:0;color:#8FA39B;font:50
 <script>
 window.PAGE={
   video:'',   /* URL do mp4 da VSL */
-  embed:'',   /* ou o código do player (Vturb, Panda) */
-  pitch:250,   /* segundo do vídeo ASSISTIDO em que destrava tudo: botão, página e rodapé (preço perto de 4:10 no roteiro) [AJUSTAR depois da edição] */
+  embed:`<vturb-smartplayer id="vid-6b351055e98f66fe1242863e" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/4fd95985-9ec1-41b2-a74e-dccdbb7581fb/players/6b351055e98f66fe1242863e/v4/player.js", s.async=!0,document.head.appendChild(s); <\/script>`,   /* player do VTurb (VSL conselho-ai, 30/12/2026) */
+  pitch:209,   /* segundo do vídeo ASSISTIDO em que destrava tudo: botão, página e rodapé (preço em 3:29 na VSL final) */
   semVideo:90, /* só enquanto não há vídeo: segundos de relógio até a página completa; o botão já aparece */
   links:{fai:'https://pay.cakto.com.br/jft6jht_1458979',ceo:'https://pay.cakto.com.br/ujmvd47_1460022',cons:'https://pay.cakto.com.br/x6omphb_1460028',ceo_nao:'conselho-downsell.html',fim:'https://chave.founderai.com.br'}
 };
