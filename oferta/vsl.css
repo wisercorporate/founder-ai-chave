@@ -209,3 +209,10 @@ h1{font-size:clamp(30px,4.6vw,56px)}
 /* página travada: só título e vídeo, até o segundo do preço. A linha da empresa (CNPJ) continua à vista */
 .vsl-bloqueada .buy,.vsl-bloqueada .full,.vsl-bloqueada .bar,.vsl-bloqueada footer p:not(.legal){display:none!important}
 footer .legal{color:#8FA39B;margin-bottom:8px}
+/* tamanho do vídeo pedido pelo dono em 30/12: quase a largura toda no celular (até 360px) e 384px fixos do tablet para cima.
+   Em tela estreita saem as etiquetas em volta, que cairiam em cima do vídeo */
+.dev{width:min(calc(100vw - 35px),360px);border-radius:24px}
+.scr{border-radius:22.5px}
+@media(min-width:600px){.dev{width:384px}}
+@media(max-width:1160px){.stage .aura,.stage .orbit{display:none}}
+@media(min-width:1161px){.orbit{width:min(760px,92vw)}}
