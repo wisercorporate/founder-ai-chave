@@ -20,12 +20,15 @@ const tempo=()=>{if(vid)return som?vid.currentTime:NaN;
 const el=scr.querySelector('vturb-smartplayer'),s=window.smartplayer,inst=s&&s.instances&&s.instances[0];if(el&&el.inSmartAutoPlay)return NaN;
 const v=el&&((el.shadowRoot&&el.shadowRoot.querySelector('video'))||el.querySelector('video'));
 return [el&&el.currentTime,inst&&inst.video&&inst.video.currentTime,inst&&inst.currentTime,v&&v.currentTime].find(n=>typeof n==='number'&&isFinite(n)&&n>0)??NaN};
+/* o botão nasce abaixo da dobra: desce só o que falta para ele aparecer inteiro, com o vídeo ainda à vista. Só na hora em que destrava */
+const desce=()=>{const b=[...document.querySelectorAll('.buy cakto-upsell-accept,.buy .btn')].find(e=>e.getClientRects().length);if(!b)return;
+const falta=b.getBoundingClientRect().bottom+24-innerHeight;if(falta>0)scrollBy({top:falta,behavior:still?'auto':'smooth'})};
 let guardada=false;try{guardada=localStorage.getItem(CH)==='1'}catch(e){}
 if(ver==='tudo')showFull();
 else if(fechada)root.classList.add('vsl-bloqueada');
 else if(!temVideo)setTimeout(showFull,(+C.semVideo||0)*1000);
 else if(guardada)showFull();
-else{let foi=false,iv;const abre=()=>{if(foi)return;foi=true;clearInterval(iv);try{localStorage.setItem(CH,'1')}catch(e){}showFull()};
+else{let foi=false,iv;const abre=()=>{if(foi)return;foi=true;clearInterval(iv);try{localStorage.setItem(CH,'1')}catch(e){}showFull();setTimeout(desce,400)};
 iv=setInterval(()=>{if(tempo()>=PITCH)abre()},500);
 addEventListener('message',e=>{const f=scr.querySelector('iframe');if(!f||e.source!==f.contentWindow)return;let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(d&&Number(d.currentTime)>=PITCH)abre()})}
 for(const a of document.querySelectorAll('.prev .tg a')){const v=a.dataset.ver;if((ver||'video')===v)a.classList.add('on')}
